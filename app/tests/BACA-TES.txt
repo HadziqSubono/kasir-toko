@@ -1,0 +1,7 @@
+Tes otomatis Kasir Toko (khusus API, tanpa peramban)
+
+Jalankan:  python tests/jalankan-tes.py
+
+- Memakai salinan sementara aplikasi dan database kosong; data toko Anda tidak disentuh.
+- Folder tests ini tidak dipakai saat kasir berjalan; boleh dihapus.
+- Setiap kali kasir diperbarui lewat perbarui.py, jalankan lagi untuk memastikan semuanya masih lulus.

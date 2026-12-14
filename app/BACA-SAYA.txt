@@ -1,0 +1,722 @@
+KASIR TOKO - VERSI LOKAL (BISA OFFLINE)
+=======================================
+
+Aplikasi ini berjalan di komputer toko Anda sendiri. Tidak perlu internet
+saat dipakai. Data barang, stok, dan transaksi disimpan di database SQLite
+(file: data/toko.db).
+
+
+1. PASANG PYTHON (SEKALI SAJA)
+------------------------------
+Butuh internet hanya untuk mengunduh installer. Setelah terpasang, aplikasi
+tidak butuh internet lagi. Installer bisa juga disalin lewat flashdisk.
+
+- Windows : unduh Python 3 dari python.org/downloads, jalankan installer,
+            CENTANG "Add python.exe to PATH", lalu klik Install Now.
+- Mac     : biasanya sudah ada (python3).
+- Linux   : biasanya sudah ada (python3).
+
+Tidak ada pustaka tambahan yang perlu dipasang.
+
+
+2. MENJALANKAN
+--------------
+1. Ekstrak (Extract All) file ZIP ini ke folder biasa, misalnya C:\KasirToko
+   (jangan dijalankan dari dalam ZIP).
+2. Windows : klik dua kali  start-windows.bat
+   Mac/Linux: jalankan      start-mac-linux.sh
+3. Jendela hitam muncul dan browser terbuka di  http://localhost:8000
+4. Jendela hitam JANGAN ditutup selama berjualan. Menutupnya = aplikasi berhenti.
+
+Saat pertama dibuka, aplikasi meminta Anda membuat akun PEMILIK (nama toko, nama,
+PIN 4-9 angka). Lihat bagian 19 untuk akun kasir. Pemakai versi lama: PIN admin
+lama otomatis menjadi PIN akun "Pemilik".
+
+
+3. DIPAKAI DI HP / TABLET / KOMPUTER LAIN
+-----------------------------------------
+Semua perangkat harus tersambung ke Wi-Fi/router yang sama dengan komputer
+kasir. Router TIDAK perlu terhubung ke internet.
+
+1. Lihat baris "Buka dari HP/tablet" di jendela hitam, contoh:
+   http://192.168.1.10:8000
+2. Ketik alamat itu di browser HP.
+3. Jika Windows menanyakan izin firewall, pilih "Allow access" untuk
+   jaringan Private.
+
+Semua perangkat memakai stok yang sama karena datanya ada di satu database.
+
+
+4. JALAN OTOMATIS SAAT KOMPUTER DINYALAKAN (OPSIONAL)
+-----------------------------------------------------
+Windows: tekan Win+R, ketik  shell:startup  lalu Enter. Buat shortcut
+start-windows.bat di folder yang terbuka.
+
+
+5. DATA DAN CADANGAN
+--------------------
+- Semua data ada di folder  data  (jangan dihapus).
+- Salinan otomatis dibuat setiap hari di  data/cadangan  (30 hari terakhir, ditambah satu per bulan untuk 12 bulan).
+- Cadangan tambahan: salin seluruh folder  data  ke flashdisk secara berkala.
+- Cadangan dari dalam aplikasi: Admin > Pengaturan > Unduh cadangan.
+- Memulihkan: Admin > Pengaturan > Pulihkan dari file.
+
+Memindahkan data dari versi tautan (claude.ai) ke versi ini:
+1. Di versi tautan: Admin > Pengaturan > Unduh cadangan.
+2. Di versi lokal: Admin > Pengaturan > Pulihkan dari file.
+
+
+6. PEMECAHAN MASALAH
+--------------------
+- Muncul tulisan "Tidak terhubung ke server kasir": jendela hitam tertutup
+  atau komputer kasir mati. Jalankan lagi start-windows.bat.
+- Port 8000 dipakai aplikasi lain: aplikasi otomatis memakai 8001, 8002, dst.
+  Alamat yang benar selalu tertulis di jendela hitam.
+- HP tidak bisa membuka alamat: pastikan satu Wi-Fi dan izin firewall sudah
+  diberikan (langkah 3).
+
+Catatan keamanan: gunakan hanya di jaringan toko sendiri. Jangan membuka port
+aplikasi ini ke internet.
+
+
+7. SCAN BARCODE
+----------------
+Aplikasi sekarang mendukung pemindaian barcode supaya kasir secepat di
+minimarket. Ada dua cara, bisa dipakai salah satu atau keduanya:
+
+A) ALAT PEMINDAI BARCODE (DISARANKAN - PALING CEPAT & STABIL)
+   Beli alat pemindai barcode tipe "USB" atau "Bluetooth" yang berfungsi
+   sebagai "keyboard wedge" / "plug and play" (hampir semua alat murah di
+   toko online bertipe ini). Cirinya: tidak perlu instal driver/software apa
+   pun, tinggal colok atau pasangkan Bluetooth, lalu langsung bisa dipakai
+   seperti keyboard biasa.
+   - Harga umumnya mulai sekitar Rp80.000-250.000 (USB kabel) atau
+     Rp150.000-400.000 (nirkabel/Bluetooth).
+   - Alat Bluetooth bisa dipasangkan ke HP juga, jadi kasir dengan HP pun
+     bisa pakai alat pemindai, tanpa masalah apa pun karena cara kerjanya
+     seperti mengetik, bukan memakai kamera.
+   - Cara pakai: buka halaman Kasir, klik kolom pencarian (atau biarkan
+     kosong), lalu tembak/pindai barcode barang. Barang otomatis masuk ke
+     keranjang. Tidak perlu menekan Enter secara manual, alat akan
+     melakukannya sendiri.
+   - Jika barcode belum dikenal aplikasi, dan Anda sedang login sebagai
+     admin, akan otomatis muncul formulir "Tambah produk" dengan barcode
+     yang sudah terisi, tinggal lengkapi nama dan harga.
+
+B) KAMERA HP (GRATIS, TANPA ALAT TAMBAHAN)
+   Ada tombol ikon kotak-kotak di samping kolom pencarian. Tekan, arahkan kamera
+   ke barcode, barang otomatis masuk keranjang. Jendela kamera TETAP TERBUKA,
+   jadi Anda bisa memindai barang demi barang, lalu tekan "Selesai". Ada bunyi
+   "bip"/getar tiap barcode terbaca, dan tombol "Senter" jika HP mendukung.
+
+   Peramban HP hanya mengizinkan kamera di alamat berawalan https://. Karena itu
+   aplikasi menyalakan DUA alamat sekaligus (data dan stok tetap satu):
+     http://192.168.x.x:8000    (biasa, untuk kasir tanpa kamera)
+     https://192.168.x.x:8443   (untuk kamera HP)
+   Kedua alamat tertulis di jendela hitam (baris "HP + KAMERA SCAN").
+
+   CARA PAKAI DI HP (Chrome Android):
+   1. Buka alamat https:// dari jendela hitam. Atau buka alamat http biasa,
+      tekan tombol kamera, lalu pilih "Buka versi aman".
+   2. Pertama kali muncul peringatan "Koneksi Anda tidak pribadi". Itu normal
+      karena server ada di jaringan toko sendiri, bukan di internet.
+      Tekan "Lanjutan" lalu "Lanjutkan ke 192.168.x.x (tidak aman)".
+   3. Tekan tombol kamera, pilih "Izinkan" saat diminta izin kamera.
+   4. Simpan/bookmark alamat https itu supaya lain kali langsung terbuka.
+   Catatan: jika IP komputer kasir berubah (setelah router dimatikan), lihat
+   alamat baru di jendela hitam dan ulangi langkah 2.
+
+   Catatan:
+   - Alamat https hanya untuk dipakai di jaringan toko. Jangan dibuka ke internet.
+   - Pemindaian kamera memakai fitur bawaan Chrome. Di iPhone (Safari) fitur ini
+     tidak tersedia; pakai alat pemindai Bluetooth (cara A).
+   - Jika HP tidak bisa membuka alamat https: pastikan satu Wi-Fi, dan izinkan
+     python di firewall Windows (jaringan Private). Untuk mematikan alamat
+     https, jalankan dengan KASIR_HTTPS=0.
+   - Sertifikat dibuat otomatis di folder data/sertifikat. Jika openssl tidak
+     ada, aplikasi membuatnya sendiri. Sertifikat dibuat
+     khusus untuk komputer ini dan tidak dibagikan ke pemasangan lain.
+
+Barcode barang disimpan per produk di halaman Admin > Produk (kolom
+"Barcode", bisa diisi manual atau lewat tombol Pindai dengan kamera di
+formulir tambah/ubah produk). Mayoritas kemasan pabrik sudah punya barcode
+sendiri (EAN-13/UPC) yang tinggal dipindai dan disimpan satu kali saat
+Anda menginput barang ke sistem.
+
+
+8. LAYANAN: TOP UP E-WALLET, PULSA, TOKEN LISTRIK
+--------------------------------------------------
+Di halaman Kasir ada tombol "Layanan" di samping kolom pencarian.
+1. Pilih jenis: E-Wallet, Pulsa HP, atau Token Listrik.
+2. Pilih/ketik penyedia (DANA, GoPay, ShopeePay, Telkomsel, dst), isi nomor
+   tujuan (nomor HP atau nomor meter), dan nominal.
+3. Biaya admin terisi otomatis (awal: e-wallet Rp5.000, token listrik Rp6.000,
+   pulsa Rp3.000 untuk nominal di bawah Rp100.000 dan Rp5.000 untuk nominal
+   Rp100.000 ke atas). Bisa diubah per transaksi, atau diubah permanen di
+   Admin > Pengaturan > Biaya admin layanan.
+4. Isi uang diterima, kembalian dihitung otomatis, lalu tekan Proses.
+
+Pencatatan: transaksi masuk ke Riwayat dengan nama seperti
+"Top Up DANA - 0812xxxx". Modal dihitung sebesar nominal top up, sehingga
+UNTUNG yang tercatat hanya biaya admin. Layanan tidak mengurangi stok barang.
+Catatan: saldo deposit/saldo aplikasi top up Anda tidak dilacak oleh aplikasi
+ini, hanya penjualannya.
+
+
+9. ISI OTOMATIS DARI SCREENSHOT (MENU LAYANAN)
+-----------------------------------------------
+Di menu Layanan ada kotak "Isi otomatis dari screenshot". Tempel gambar
+(Ctrl+V), seret file ke kotak itu, atau tekan "Pilih gambar" (di HP: pilih
+dari galeri). Jenis layanan, penyedia, nomor tujuan, dan nominal terisi
+sendiri, biaya admin ikut otomatis. SELALU periksa isinya sebelum Proses.
+Teks mentah hasil bacaan bisa dilihat di "Teks yang terbaca".
+
+Pembacaan gambar dilakukan di komputer kasir (tanpa internet), memakai
+RapidOCR seperti aplikasi cetak token Anda. Pasang sekali saja (butuh internet):
+    pip install rapidocr-onnxruntime pillow numpy
+lalu jalankan ulang aplikasi. Jika belum terpasang, kasir tetap normal dan
+tombol screenshot hanya menampilkan pesan cara memasangnya. Pembacaan pertama
+agak lama karena model dimuat dulu.
+
+Opsional: salin file parser_token.py (dari aplikasi cetak token) ke folder ini.
+Untuk screenshot token listrik, parser itu akan dipakai.
+
+
+10. TOKEN LISTRIK: BIAYA CHANNEL DITANGGUNG TOKO
+-------------------------------------------------
+Contoh struk PLN: RP BAYAR Rp51.500 (yang dibayar TOKO ke PLN), terdiri dari
+harga token Rp50.000 + "Biaya Admin Payment Channel" Rp1.500.
+- Pembeli membayar: harga token Rp50.000 + admin toko Rp6.000 = Rp56.000.
+- Modal toko tercatat Rp51.500, jadi untung tercatat Rp4.500.
+Kolom "Biaya channel ditanggung toko" terisi otomatis dari screenshot token
+(bisa diisi/diubah manual untuk layanan lain). Kolom "Untung toko" menunjukkan
+perkiraan untung transaksi tersebut.
+
+
+11. LAPORAN BULANAN
+--------------------
+Admin > tab "Laporan" > "Bulanan". Pilih bulan di kiri atas. Isinya: omzet, untung,
+margin, jumlah transaksi, hari berjualan, rata-rata per hari dan per transaksi
+(dibandingkan dengan bulan sebelumnya), tabel per hari, per kategori, dan 10
+barang paling menguntungkan. Tombol "Unduh CSV" menyimpan tabel per hari, tombol
+"Cetak" mencetak laporan (bisa disimpan sebagai PDF lewat dialog cetak).
+Untung hanya dihitung untuk barang yang harga modalnya sudah diisi; omzet yang
+belum punya modal diberi catatan di atas tabel. Layanan (top up, pulsa, token)
+dikelompokkan sebagai kategori "Layanan".
+
+
+12. PRODUK TERLARIS DAN LAPORAN STOK
+-------------------------------------
+Admin > tab "Laporan" > "Produk terlaris":
+- Pilih periode: hari ini, 7 hari, 30 hari, bulan ini, atau bulan lalu.
+- Urutkan menurut jumlah terjual (awal), omzet, atau untung.
+- Menampilkan 20 barang teratas (bisa semua), lengkap dengan stok saat ini.
+- Di bawahnya ada daftar "Belum terjual di periode ini" beserta modal yang
+  tertahan, supaya Anda tahu barang mana yang sebaiknya tidak ditambah stoknya.
+- Layanan (top up, pulsa, token) tidak ikut daftar ini.
+
+Admin > tab "Laporan" > "Stok & belanja" (daftar belanja):
+- Dihitung dari penjualan 30 hari terakhir. Barang yang stoknya menipis atau
+  diperkirakan habis dalam 7/14/30 hari (pilih di kiri atas) masuk daftar,
+  lengkap dengan saran jumlah beli dan perkiraan biaya (dari harga modal).
+- Tombol "Salin daftar" menyalin teks siap tempel ke WhatsApp. "Cetak daftar
+  belanja" mencetak tabel dengan kotak centang. "Unduh CSV" untuk Excel.
+- Barang menipis/habis yang tidak ada penjualan 30 hari terakhir tidak
+  dimasukkan ke daftar (hanya dihitung jumlahnya).
+- Makin lengkap harga modal barang, makin akurat perkiraan biayanya.
+
+
+13. RINGKASAN HARIAN UNTUK WHATSAPP
+------------------------------------
+Admin > tombol "Ringkasan harian" (kanan atas). Pilih tanggal (awalnya hari ini).
+Teks ringkasan berisi omzet, untung, jumlah transaksi, ringkasan layanan, 5
+barang terlaris, dan jumlah stok habis/menipis. Teks boleh diedit sebelum
+dikirim.
+- "Salin": menyalin teks untuk ditempel di WhatsApp.
+- "Kirim lewat WhatsApp": membuka WhatsApp (aplikasi atau WhatsApp Web) dengan
+  teks sudah terisi. Isi kolom nomor untuk langsung ke nomor Anda sendiri
+  (nomor diingat di perangkat itu), atau kosongkan untuk memilih kontak.
+Kotak centang "Sertakan rincian transaksi" menambahkan satu baris per transaksi:
+jam, nomor, barang dengan jumlah x harga, dan total. Jika teks sangat panjang
+(lebih dari sekitar 1.500 karakter), tombol WhatsApp menyalin teks dan Anda
+tinggal menempelnya di WhatsApp.
+Aplikasi tidak mengirim pesan sendiri. Anda tetap menekan tombol kirim di
+WhatsApp.
+
+
+14. STRUK / NOTA
+-----------------
+Setelah pembayaran muncul tombol "Cetak struk" dan "Salin struk". Struk lama
+bisa dibuka dari Admin > Riwayat transaksi > "Lihat / cetak struk".
+Isi struk: nama toko, alamat/telepon, tanggal dan nomor, daftar barang, total,
+uang diterima, kembalian, dan catatan bawah.
+Atur alamat dan catatan bawah di Admin > Pengaturan (bagian Toko). Atur lebar
+kertas (58 mm atau 80 mm) dan cetak otomatis di Pengaturan > "Printer struk".
+Pengaturan lebar dan cetak otomatis hanya berlaku di komputer/HP tempat diatur.
+
+A) BELUM PUNYA PRINTER STRUK
+   - Tidak apa-apa. Pakai "Salin struk" lalu tempel di WhatsApp pelanggan
+     (hasilnya rapi karena memakai huruf monospasi WhatsApp).
+   - Tombol "Cetak struk" tetap bisa dipakai: pilih "Simpan sebagai PDF", atau
+     printer biasa (hasil mengikuti lebar struk, bukan A4 penuh).
+
+B) MEMBELI PRINTER STRUK (THERMAL)
+   Cari: printer thermal kertas 58 mm (paling umum untuk toko kecil) dengan
+   sambungan USB dan driver Windows. Tidak memakai tinta, hanya gulungan kertas
+   thermal 58 mm. Pastikan penjual menyebut "driver Windows" dan "USB".
+   Printer Bluetooth saja kurang disarankan untuk komputer kasir.
+   Setelah terpasang: pasang driver, jadikan printer struk itu "printer default"
+   di Windows, lalu coba "Test print" Windows dan "Lihat struk contoh" di
+   Pengaturan.
+
+C) CETAK TANPA KOTAK DIALOG (OPSIONAL)
+   Secara awal peramban menampilkan kotak dialog cetak setiap kali. Agar struk
+   langsung tercetak ke printer default: klik kanan shortcut peramban >
+   Properties > di kolom Target tambahkan di paling belakang (satu spasi):
+        --kiosk-printing
+   Contoh: "C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing
+   Lalu buka http://localhost:8000 lewat shortcut itu dan centang "Cetak struk
+   otomatis" di Pengaturan.
+   PERHATIAN: dengan opsi ini SEMUA cetakan dari peramban itu langsung ke
+   printer default, termasuk laporan. Untuk mencetak laporan A4, buka aplikasi
+   lewat shortcut peramban biasa (tanpa opsi tadi).
+
+
+15. BATALKAN TRANSAKSI
+-----------------------
+Admin > Riwayat transaksi > buka transaksi (klik barisnya) > "Batalkan transaksi".
+Bisa diberi alasan (opsional). Setelah dibatalkan:
+- Stok barang dikembalikan seperti sebelum dijual.
+- Transaksi TIDAK dihitung lagi di laporan, ringkasan harian, produk terlaris,
+  dan angka "Penjualan hari ini".
+- Transaksi tetap tampil di Riwayat dengan tanda "Dibatalkan" dan alasannya,
+  jadi ada jejaknya. Pembatalan tidak bisa diurungkan.
+- Unduh CSV tidak menyertakan transaksi yang dibatalkan.
+- Untuk layanan (top up, pulsa, token), hanya catatan penjualannya yang
+  dibatalkan. Saldo deposit Anda tidak dilacak aplikasi.
+Fitur ini hanya ada di halaman Admin (khusus pemilik). Transaksi yang dibatalkan ikut
+tersimpan di cadangan.
+
+
+16. BARANG "SERING DIBELI" DI HALAMAN KASIR
+--------------------------------------------
+Di atas daftar barang muncul baris "Sering dibeli" berisi barang yang paling
+sering ada di transaksi selama 30 hari terakhir (dihitung dari jumlah
+transaksi, bukan jumlah satuan). Ketuk untuk memasukkan ke keranjang. Jika
+barangnya banyak, kartu turun ke baris berikutnya (tanpa menggeser ke samping).
+Kartunya sama persis dengan kartu di daftar barang. Ditampilkan 2 baris: sekitar
+8 barang di komputer dan 4 barang di layar HP. Baris ini tersembunyi
+saat Anda mencari barang atau memilih kategori tertentu, dan muncul setelah
+ada cukup data penjualan. Barang yang stoknya habis tidak ditampilkan.
+
+
+17. TAHAN TRANSAKSI
+--------------------
+Tombol "Tahan transaksi" di bawah tombol Bayar menyimpan keranjang sementara
+(boleh diberi nama pelanggan). Setelah itu keranjang kosong untuk pelanggan
+berikutnya. Tombol "Tertahan (n)" di samping tombol Layanan membuka daftar:
+- "Lanjutkan" mengembalikan keranjang itu. Jika keranjang saat ini terisi,
+  isinya otomatis ditahan juga (tidak hilang).
+- "Hapus" membuang keranjang tertahan.
+Barang yang sudah habis dilewati, dan jumlah disesuaikan dengan stok saat ini.
+Transaksi tertahan disimpan di komputer kasir (server), jadi terlihat di semua
+HP dan laptop; kasir lain bisa melanjutkannya. Daftarnya ikut tersinkron sekitar
+10 detik. Jika dua perangkat menekan "Lanjutkan" bersamaan, hanya yang pertama
+berhasil. Transaksi tertahan yang lebih dari 3 hari dibuang otomatis. Tidak ikut
+berkas cadangan. Stok TIDAK dikurangi sampai dibayar.
+
+
+18. UBAH HARGA DI KERANJANG
+----------------------------
+Ketuk harga satuan di baris keranjang (tulisan "x 8.000" bergaris putus-putus)
+untuk mengubahnya, misalnya karena tawar-menawar atau harga grosir. Harga
+normal ditampilkan di jendela itu, dan ada peringatan merah jika harga di bawah
+harga modal. Perubahan hanya berlaku untuk transaksi itu. Harga di daftar
+barang tidak berubah. Laporan dan untung memakai harga yang benar-benar
+dibayarkan.
+
+
+19. AKUN PEMILIK DAN KASIR
+---------------------------
+Setiap orang masuk dengan namanya sendiri dan PIN (4-9 angka). Layar masuk
+tampil saat aplikasi dibuka; tombol "Keluar" di pojok atas dipakai saat
+bergantian tugas. Sesi habis otomatis bila 14 jam tidak dipakai.
+
+PEMILIK: boleh semuanya (Admin, laporan, harga modal, batal transaksi,
+         pengaturan, cadangan, kelola akun).
+KASIR:   hanya halaman Kasir (jual, tahan transaksi, layanan, scan). Kasir tidak
+         melihat harga modal dan untung, dan tidak melihat tombol Admin.
+Nama kasir tercatat di setiap struk dan di Riwayat. Ringkasan harian ke WhatsApp
+memuat rekap per kasir bila ada lebih dari satu orang. Pembatalan transaksi
+mencatat siapa yang membatalkan.
+
+Menambah kasir: Admin > Pengaturan > Akun & PIN > isi nama + PIN > Tambah akun.
+Dari situ pemilik juga bisa mengganti PIN kasir, menonaktifkan sementara (misal
+kasir cuti), atau menghapus. Riwayat transaksi kasir yang dihapus tetap ada.
+
+Ubah harga di keranjang oleh kasir: secara bawaan butuh persetujuan pemilik
+(pemilik mengetik PIN-nya di layar kasir, berlaku sampai transaksi itu selesai).
+Jika toko memercayai kasir, centang "Kasir boleh mengubah harga..." di
+Admin > Pengaturan.
+
+Keamanan: PIN disimpan terenkripsi (hash), tidak bisa dibaca kembali, dan 5 kali
+PIN salah mengunci percobaan selama beberapa menit. PIN seperti 1234 atau 0000
+akan diberi peringatan untuk diganti. Berkas cadangan (.json) berisi akun dalam
+bentuk terenkripsi; memulihkan cadangan dari komputer lain ikut memulihkan akun,
+lalu semua orang perlu masuk lagi. Cadangan versi lama (tanpa akun) tidak
+mengubah akun yang ada.
+
+LUPA PIN PEMILIK: dilakukan langsung di komputer kasir (server). Buka jendela
+terminal/Command Prompt di folder aplikasi, jalankan:
+    python server.py --reset-pin       (Windows bisa: py server.py --reset-pin)
+lalu ikuti petunjuknya (ketik PIN baru dua kali). Jalankan aplikasi seperti
+biasa dan masuk dengan PIN baru. Karena harus di komputer server, orang lain
+tidak bisa melakukannya dari HP.
+
+
+20. CADANGAN OTOMATIS KE FLASHDISK
+-----------------------------------
+Data toko hanya ada di satu komputer. Jika komputernya rusak, semuanya hilang.
+Karena itu atur salinan ke tempat lain:
+1. Colokkan flashdisk (atau hard disk eksternal) ke komputer kasir.
+2. Admin > Pengaturan > Cadangan data > "Salinan otomatis ke flashdisk".
+3. Isi lokasinya, lalu "Simpan & uji". Contoh Windows: E:\cadangan-kasir
+   (huruf drive dilihat di File Explorer). Folder dibuatkan jika belum ada.
+Aplikasi lalu menulis berkas cadangan-kasir-TANGGAL.json: saat ada transaksi
+(paling sering tiap 30 menit), dan juga tiap 10 menit bila server menyala.
+Disimpan 14 hari terakhir. Berkas lain di folder itu tidak disentuh.
+
+Jika flashdisk dicabut, penuh, atau tidak bisa ditulis, di halaman Admin muncul
+kotak merah "Cadangan ke flashdisk bermasalah". Setelah dicolok lagi, salinan
+berhasil otomatis (atau tekan "Cadangkan sekarang").
+
+Memulihkan: di komputer baru, pasang aplikasi, buat akun pemilik, lalu Admin >
+Pengaturan > "Pulihkan dari file" dan pilih berkas cadangan-kasir-....json.
+Produk, riwayat, pengaturan, dan akun (PIN terenkripsi) ikut pulih; semua
+orang perlu masuk lagi dengan PIN lama masing-masing.
+Saran: bawa pulang satu flashdisk cadangan bergantian, atau salin berkas
+terbarunya ke HP/laptop secara berkala, supaya tidak ikut hilang jika terjadi
+kebakaran atau pencurian di toko.
+
+
+21. PEMASANGAN OTOMATIS, PEMBARUAN, TENTANG
+--------------------------------------------
+Panduan lengkap bergambar: buka PANDUAN-PEMASANGAN.html di peramban.
+Ringkasnya, di folder "pemasangan":
+  1-PASANG-WINDOWS.bat       pasang: jalan otomatis saat komputer menyala (tanpa
+                             jendela), buka firewall untuk HP, cegah komputer
+                             tidur, pintasan Desktop. Klik dua kali, pilih Yes.
+  2-MULAI-ULANG-WINDOWS.bat  mulai ulang server.
+  3-COPOT-WINDOWS.bat        copot jalan-otomatis & firewall (data tidak dihapus).
+  4-PERBARUI-WINDOWS.bat     seret ZIP versi baru ke ikon ini.
+  pasang-linux.sh            Linux/Raspberry Pi: sudo sh pasang-linux.sh
+Alamat akses tersimpan di data/alamat-akses.txt; catatan kesalahan di
+data/server.log. Server tidak akan jalan dua kali (membuka aplikasi dua kali
+hanya membuka peramban).
+Pembaruan: python perbarui.py ZIP-BARU (data disalin dulu, tidak ditimpa);
+kembali ke versi lama: python perbarui.py --kembalikan.
+Versi dan alamat HP terlihat di Admin > Pengaturan > Tentang aplikasi, beserta
+tombol "Kirim saran / laporkan masalah". Lihat CATATAN-VERSI.txt untuk daftar
+perubahan.
+
+
+22. LISENSI
+Aplikasi boleh dicoba 30 hari. Setelah itu transaksi baru dikunci sampai pemilik toko
+memasukkan kunci lisensi; melihat laporan dan mengunduh cadangan tetap bisa.
+Cara memasukkan kunci: Admin > Pengaturan > Tentang aplikasi > Lisensi. Salin "ID pemasangan"
+dan kirim ke penerbit; kunci yang dikirim balik (diawali KT1.) ditempel lalu "Aktifkan".
+Kunci hanya berlaku untuk ID pemasangan tersebut. Jika komputer toko diganti dan data
+dipindahkan (cadangan > pulihkan), ID pemasangan baru akan muncul: hubungi penerbit untuk
+kunci pengganti.
+
+
+23. LUPA PIN
+- Kasir lupa PIN: pemilik membuka Admin > Pengaturan > Akun & PIN dan mengatur PIN baru.
+- Pemilik lupa PIN: di layar masuk tekan "Lupa PIN?".
+  a) Punya kode pemulihan (PL-XXXX-XXXX-XXXX, ditampilkan saat akun pemilik dibuat):
+     masukkan kode dan PIN baru. Kode baru langsung ditampilkan; catat lagi.
+  b) Kode hilang: pilih "Bantuan penerbit", tekan "Buat kode permintaan", kirim lewat
+     WhatsApp. Setelah penerbit memastikan Anda pemilik toko, ia membalas kunci reset
+     (berlaku 2 hari). Tempel kunci itu dan isi PIN baru.
+- Cadangan terakhir: python server.py --reset-pin langsung di komputer kasir (lihat bagian 19).
+- Pemilik yang sudah memakai aplikasi sebelum fitur ini: buat kode sekarang di Admin >
+  Pengaturan > Akun & PIN > "Buat kode pemulihan PIN", lalu catat di tempat aman.
+
+
+24. PINTASAN KEYBOARD (komputer kasir)
+F2 atau / : fokus ke kolom cari / scan.   F8 : kolom uang diterima.   F9 : bayar.
+Enter di kolom cari: bila hanya satu barang cocok, langsung masuk keranjang.
+
+
+25. TUTUP KASIR
+Di akhir giliran kerja: tekan "Keluar" > "Tutup kasir lalu keluar" (pemilik juga bisa lewat Admin >
+"Tutup kasir"). Isi modal awal laci (sekali saja cukup, diingat) dan hitung uang fisik di laci.
+Aplikasi menunjukkan seharusnya berapa (modal + total penjualan kasir itu) dan selisihnya.
+Riwayat untuk pemilik: Admin > Laporan > Tutup kasir. Selisih merah = uang laci kurang dari seharusnya.
+Salah menghapus barang di keranjang? Tekan "Urungkan" pada notifikasi. Salah cetak struk? Tombol
+"Struk terakhir" di atas keranjang.
+
+
+26. FOTO PRODUK
+Admin > Produk > Ubah (atau Tambah produk) > "Pilih / ambil foto". Di HP bisa langsung memotret.
+Foto otomatis diperkecil, tidak perlu diedit dulu. Agar foto tampil di layar kasir: Admin > Pengaturan >
+Tampilan kasir > "Dengan foto" > Simpan. Pilihan "Ringkas" (bawaan) menampilkan teks saja dan paling
+cepat untuk toko dengan banyak barang. Barang tanpa foto tampil dengan inisial berwarna.
+Catatan: cadangan otomatis dan flashdisk menyimpan foto. Berkas "Unduh cadangan" (.json) tidak memuat
+foto, jadi jika dipulihkan dari berkas itu foto harus diunggah ulang.
+
+
+27. ANIMASI
+Aplikasi memakai gerakan halus (barang masuk keranjang, centang pembayaran, perpindahan halaman).
+Untuk komputer kasir yang lambat atau bila tidak suka: Admin > Pengaturan > Animasi > Mati > Simpan.
+Pilihan ini berlaku per perangkat (komputer kasir dan HP bisa berbeda).
+
+
+28. PINJAMAN UANG KAS
+Bila uang laci dipinjam (ibu, kakak, atau siapa pun): Admin > "Pinjaman" > "+ Catat baru" > pilih
+"Meminjam uang", isi nama dan jumlah. Saat dikembalikan: "Mengembalikan" (atau tombol "Terima" pada
+nama orangnya; "isi jumlah lunas" mengisi sisa penuh). Sisa tiap orang dan total yang belum kembali
+tampil di Admin > Laporan > Pinjaman; "Salin rekap" untuk dikirim lewat WhatsApp.
+Catat SEGERA saat uang diambil agar Tutup kasir tidak menampilkan selisih. Salah catat: "Batalkan"
+(catatan dicoret, tidak terhapus). Hanya pemilik yang bisa mencatat dan melihat; kasir tidak.
+Catatan pinjaman tidak ikut terhapus oleh "Hapus semua data toko".
+
+
+29. BARANG MASUK (REKAP NOTA PEMBELIAN)
+Dipakai setiap kali belanja stok. Admin > "Barang masuk".
+Cara 1 - ketik: isi Toko/supplier, lalu per baris isi Nama di nota, Jumlah (boleh 12*6), Satuan, dan Total nota
+(angka di nota untuk baris itu). Modal per satuan dan saran harga jual muncul sendiri. Isi "Harga jual" hanya bila
+ingin mengubah (kosong = pakai harga sekarang; barang baru memakai saran).
+Cara 2 - impor Excel Anda: "Impor Excel" lalu pilih berkas rekap (kolom Nama Barang, Kuantitas, Satuan, Harga Total,
+Harga fix). Tiap lembar menjadi satu nota (tab di atas tabel).
+Cara 3 - foto nota: "Baca foto nota" (perlu pembaca gambar terpasang, lihat bagian Top up). Hasilnya hanya draf,
+periksa setiap baris sebelum menyimpan.
+Kolom "Cocok dengan": centang hijau = barang sudah ada (stok lama -> baru); "Mirip" = pastikan dulu (Pakai ini /
+Barang baru); "Barang baru" = akan dibuat otomatis (pilih kategori).
+Tekan "Simpan & tambah stok". Salah masuk? Koreksi stok langsung di tabel Produk. "Unduh Excel" membuat berkas
+.xlsx dengan susunan kolom yang sama seperti rekap Anda. Riwayat pembelian ada di bagian bawah halaman.
+Draf nota tersimpan di komputer ini sehingga tidak hilang jika halaman dimuat ulang.
+
+30. KATEGORI "SERING DIBELI" DAN "BARU DITAMBAH" (v1.8.2)
+Di layar kasir, di deretan kategori (Semua, ATK, BBM, Beras, dst) ada dua tombol tambahan:
+- "★ Sering dibeli": barang yang paling sering terjual (muncul setelah ada minimal 3 barang favorit).
+- "Baru ditambah": 30 barang terakhir yang Anda input, yang terbaru di paling atas. Cocok untuk mengecek
+  barang yang baru dimasukkan kemarin. Di Admin > Produk, pilih "Baru ditambah" pada filter kategori.
+
+31. FOTO NOTA OTOMATIS DIPUTAR & EXCEL DARI RIWAYAT (v1.9.0)
+- Foto nota boleh tidur/terbalik; aplikasi memutar sendiri sampai terbaca (proses bisa beberapa detik lebih lama
+  bila harus mencoba beberapa arah). Foto yang jelas, terang, dan memuat satu nota penuh tetap paling akurat.
+- Lupa mengunduh Excel sebelum menyimpan? Buka Admin > Barang masuk > Riwayat pembelian, buka nota, lalu klik
+  "Unduh Excel nota ini", atau "Unduh semua riwayat (Excel)".
+
+32. BARANG RUSAK / HILANG / KEDALUWARSA (v1.10.0)
+Admin > Laporan > "Barang rusak" > "+ Catat barang rusak". Pilih barang, jumlah, dan alasan (termasuk "dipakai
+sendiri/keluarga" untuk barang yang dibawa pulang). Stok langsung berkurang. Nilai rugi = harga modal x jumlah,
+dan otomatis mengurangi untung di Laporan Bulanan ("Untung bersih"). Salah catat? Tekan "Batalkan": stok kembali.
+Isi harga modal semua barang agar kerugian tercatat benar.
+
+33. GRAFIK HARIAN (v1.11.0)
+Admin > Laporan > Bulanan: di atas tabel "Per hari" ada grafik. Batang hijau = omzet, garis = untung bersih tiap hari.
+Hari tanpa penjualan tampak kosong, jadi hari sepi mudah terlihat.
+
+34. UNDUH BEBERAPA NOTA SEKALIGUS (v1.12.0)
+Admin > Barang masuk > Riwayat pembelian: centang nota yang diinginkan (atau "Pilih semua"), pilih bentuk file
+("Tiap nota satu sheet" atau "Gabung jadi satu sheet"), lalu "Unduh yang dipilih (Excel)".
+
+35. HAPUS RIWAYAT PEMBELIAN (v1.13.0)
+Admin > Barang masuk > Riwayat pembelian: "Hapus nota ini" (satu nota) atau centang beberapa nota lalu
+"Hapus yang dipilih". Centang "Sekaligus kurangi stok" bila nota itu salah input dan stoknya ikut dikoreksi.
+Unduh Excel dulu bila ingin menyimpan arsipnya.
+
+
+36. SATUAN BERTINGKAT: BUTIR / RAK / IKAT (v1.14.0)
+1) Admin > Produk > Ubah (atau Tambah) barang, bagian "Satuan lain / kemasan": isi nama (rak), isi berapa satuan dasar
+   (30), dan harga jual rak. Tambah lagi untuk ikat (180). Satuan dasar tetap yang paling kecil (butir).
+2) Saat belanja stok: di Barang masuk tulis jumlah dan Satuan = ikat. Stok otomatis bertambah dalam butir.
+3) Di kasir: ketuk "+ rak" atau "+ ikat" pada kartu barang, atau ketuk kartu untuk menjual per butir.
+Stok ditampilkan bertingkat di tabel Produk (mis. 1 ikat 3 rak). Catatan: rak/ikat yang sudah dibongkar tidak
+perlu dicatat terpisah, karena semua dihitung dari satuan dasar.
+
+
+37. LACI UANG & SARAN KEMBALIAN (v1.15.0)
+1) Klik tombol "Laci" di kasir, isi jumlah lembar tiap pecahan sesuai uang fisik, lalu "Simpan hitungan".
+   Lakukan saat buka kasir. Hitung ulang kapan saja bila angka di aplikasi berbeda dengan isi laci.
+2) Saat customer membayar lebih, di bawah kembalian muncul "Kembalikan: 1x50.000 + 1x20.000 + ...".
+   Ikuti saran itu; laci akan tetap seimbang karena pecahan yang banyak dipakai lebih dulu.
+3) Bila customer membayar dengan beberapa lembar (bukan 1 lembar), klik "ubah" pada baris "Terima".
+4) Pinjaman kas, belanja dari laci, dan uang koin tidak otomatis; hitung ulang laci setelah itu.
+
+
+38. ISI BARCODE CEPAT & TEMPEL GAMBAR (v1.16.0)
+1) Admin > Produk > "Isi barcode (N)". Scan barcode barang yang tampil di layar; tersimpan otomatis dan pindah ke
+   barang berikutnya. Ambil dulu barang-barang dari rak sesuai urutan, atau cari barangnya di kotak "Cari barang lain".
+   Dengan HP: tombol "Scan dengan kamera" (butuh alamat https, lihat bagian 7).
+2) Barang tanpa barcode (curah): tekan "Tidak punya barcode" supaya tidak muncul lagi.
+3) Gambar produk: buka gambar di peramban, klik kanan > Salin gambar. Di form produk tekan Ctrl+V (atau tombol
+   "Tempel gambar"). Jangan pilih "Salin alamat gambar", itu hanya teks alamat.
+
+
+39. KEUANGAN, ASET, DAN TUTUP BUKU (v1.17.0)
+1) Admin > Laporan > Keuangan. Pilih bulan; kesimpulan untung/rugi dan perputaran uang tampil di paling atas.
+2) Catat setiap pengeluaran di luar belanja barang: tombol "+ Biaya" (listrik, sewa, gaji, dll.). Belanja barang
+   dagangan tetap dicatat lewat "Barang masuk".
+3) Beli rak, etalase, komputer: tombol "+ Beli aset", isi harga dan umur pakai (rak biasanya 36-60 bulan).
+   Aset tidak langsung memotong untung; yang dihitung hanya penyusutan per bulan (harga / umur pakai).
+4) "+ Prive" untuk uang toko yang dipakai pribadi, "+ Tambah modal" untuk uang pribadi yang dimasukkan ke toko.
+5) Setelah bulan berakhir, tekan "Tutup buku". Catatan bulan itu terkunci; "Buka kembali buku" bila perlu koreksi.
+6) Agar akurat: catat Barang masuk setiap belanja stok, isi harga modal tiap barang, dan catat biaya tepat waktu.
+   Angka arus kas adalah perubahan kas selama sebulan, bukan saldo.
+
+40. TAMPILAN BARU (v2.0.0)
+Tampilan aplikasi sudah diganti total, tetapi cara pakainya sama. Kasir, Admin, Keuangan, laci, dan barcode berfungsi seperti sebelumnya. Jika ingin kembali ke tampilan lama, pakai zip versi 1.17.0.
+
+41. MENU SAMPING KIRI (v2.1.0)
+Di laptop, semua halaman dibuka dari menu di sisi kiri layar. "Keuangan" ada langsung di menu. Di HP, tampilan tetap seperti sebelumnya.
+
+42. LAYOUT KEUANGAN BARU (v2.2.0)
+Halaman Keuangan sekarang berupa kartu kesimpulan di atas, lalu Laba rugi dan Arus kas berdampingan. Isi dan hasil hitungannya sama seperti sebelumnya.
+
+43. TOMBOL TOP UP, LACI, TERTAHAN (v2.3.0)
+Di laptop, ketiga tombol ini ada di menu kiri, tepat di bawah "Kasir". Tertahan hanya muncul kalau ada transaksi yang ditahan, lengkap dengan angkanya. Di HP letaknya tidak berubah.
+
+44. STATUS DAN PENGGUNA DI ATAS (v2.3.1)
+Di laptop, lihat kanan kolom pencarian untuk tahu apakah aplikasi tersambung dan siapa yang sedang login. Tombol Keluar ada di bagian bawah menu kiri.
+
+45. SERET FOTO NOTA (v2.3.2)
+Buka Admin > Barang masuk, lalu seret foto nota dari folder atau dari WhatsApp Web ke mana saja di jendela. Muncul kotak "Lepas foto nota di sini"; lepaskan, dan foto dibaca menjadi draf. Bisa banyak foto sekaligus.
+
+46. SATUAN DAN VARIAN DI BARANG MASUK (v2.4.0)
+Di Admin > Barang masuk, klik "Atur satuan / varian" di baris barang. Isi satuan dasar (mis. sachet) dan harganya, lalu tambah pak (isi 6) dan box (isi 60) beserta harga jualnya. Pilih barang dibeli per satuan apa; stok dan modal dihitung otomatis. Satuan tersimpan bersama barang, jadi di kasir bisa dijual per sachet, pak, atau box.
+
+47. PINDAH DATA LAPTOP KE HP (v2.5.0)
+Di laptop: Admin > Pengaturan > Cadangan data > "Unduh database lengkap" (berkas kasir-toko.db). Kirim ke HP (kabel/WhatsApp/Google Drive). Di aplikasi HP: Pengaturan > "Pulihkan database lengkap", pilih berkas itu. Semua barang, foto, transaksi, akun, PIN, dan lisensi pindah. Masuk dengan akun dan PIN dari laptop. Lakukan saat toko sepi, dan setelah itu pakai satu perangkat saja supaya data tidak bercabang.
+
+48. MARGIN KEUNTUNGAN PER PRODUK (v2.6.0)
+Margin = untung dibagi harga jual. Contoh: modal 7.000, jual 10.000, untung 3.000, margin 30%. Dilihat di Admin > Produk (kolom Margin; oranye bila di bawah 10%, merah bila rugi) dan di Laporan > Produk terlaris (margin nyata dari penjualan; urutkan "margin terendah" untuk menemukan barang yang untungnya tipis). Barang tanpa harga modal tidak dihitung.
+
+49. MODAL PER VARIAN (v2.6.1)
+Setiap varian/kemasan (pak, dus, box) menampilkan modalnya sendiri = modal satuan dasar x isi, beserta untung dan margin bila harga jual sudah diisi. Dilihat di form Ubah produk, tabel Admin > Produk, dan editor satuan di Barang masuk.
+
+50. PEMBAYARAN QRIS (v2.7.0)
+Admin > Pengaturan > "QRIS toko": unggah gambar QRIS dari bank/dompet digital Anda. Setelah itu di layar kasir ada tombol Tunai | QRIS. Pilih QRIS, tunjukkan layar ke pembeli, pastikan notifikasi dana masuk, lalu tekan Bayar. Uang QRIS masuk rekening, jadi tidak dihitung sebagai uang di laci saat Tutup kasir. Kasir harus memeriksa sendiri notifikasi dana masuk; aplikasi tidak bisa memastikannya otomatis.
+
+51. PROMO BELI GRATIS (v2.8.0)
+Admin > Pengaturan > "Promo beli gratis". Pilih barang yang dibeli + jumlahnya, lalu barang gratis + jumlahnya (contoh: Sabun Naso 2, Piring 1). Setelah itu kasir tidak perlu berbuat apa-apa: begitu jumlah belinya tercapai, hadiah muncul sendiri di keranjang dan stoknya berkurang. Modal hadiah dihitung sebagai biaya promo, jadi untung transaksi itu berkurang. Pastikan barang hadiah (mis. Piring) sudah terdaftar di Produk dengan stok.
+
+52. BUKU PULSA & TOKEN + PELANGGAN (v2.9.0)
+Menu samping "Buku pulsa & token" (di HP: tombol "Buku" di layar kasir). Pilih jenis, ketik nomor tujuan, nominal, operator, lalu Catat. Ini hanya buku catatan seperti buku pulsa kertas: tidak mengubah uang kas atau laporan untung. Isi "Nama pelanggan" supaya tersimpan; saat nomor yang sama diketik lagi, nama, operator, dan nominal terakhir terisi otomatis. Tab "Pelanggan" memuat daftar pelanggan dan tombol "Catat lagi". Data bisa diunduh sebagai CSV atau dicetak per bulan.
+
+53. USAHA PULSA & TOKEN TERPISAH (v2.10.0)
+1) Buat akun untuk pemilik usaha pulsa/token: Admin > Pengaturan > Akun, peran "Mitra pulsa & token", beri PIN sendiri.
+2) Catat di "Buku pulsa & token": isi nomor, nominal, operator, Dibayar pelanggan, dan Modal (modal hanya tampil untuk pemilik toko dan mitra; untuk kasir terisi otomatis dari catatan terakhir).
+3) Tab "Usaha & untung": lihat untung bulanan, modal, dan saldo. Catat "Tambah modal" saat mitra memasukkan uang tabungan, dan "Ambil untung" saat mengambil hasilnya.
+Uang usaha ini terpisah dari toko, tetapi uang tunai dari pelanggan pulsa kalau dimasukkan ke laci toko akan membuat hitungan Tutup kasir lebih besar dari seharusnya. Simpan uang itu terpisah atau kurangkan saat menghitung laci.
+
+54. ISI OTOMATIS DARI SCREENSHOT DI BUKU PULSA & TOKEN (v2.11.0)
+Di atas form ada kotak "Isi otomatis dari screenshot". Tempel gambar (Ctrl+V), seret file ke kotak, atau tekan "Pilih gambar". Nomor, nama, nominal, penyedia, dan tanggal terisi. Isi "Dibayar pelanggan" (dan Modal bila belum terisi) lalu tekan Catat. Pembaca gambar memakai pustaka yang sama dengan menu Top up: pasang sekali di Command Prompt dengan
+pip install rapidocr-onnxruntime pillow numpy
+lalu jalankan ulang aplikasi.
+
+55. LAYAR PIN BARU (v2.11.1)
+Setelah memilih pengguna, layar PIN menampilkan tombol angka. Ketik lewat keyboard atau sentuh tombol angka, lalu tekan Lanjut (aktif setelah minimal 4 angka). "Ganti" di kiri atas untuk pindah pengguna.
+
+56. EFEK GERAK: GSAP, MOTION, LENIS (v2.12.0)
+Agar efek tetap jalan saat internet mati, jalankan sekali di folder kasir: python ambil-pustaka.py (butuh internet), lalu mulai ulang kasir. Mulai v2.12.2 efek TIDAK lagi dimuat dari internet; tanpa langkah ini kasir memakai animasi biasa. Efek dimatikan lewat Pengaturan > animasi.
+
+57. PERBAIKAN KEAMANAN & KETELITIAN (v2.12.1)
+Tidak ada yang perlu dilakukan; cukup perbarui. Perubahan yang terasa: pinjaman kas kini masuk hitungan Tutup kasir pemilik yang mencatatnya (bukan kasir), dan akun mitra hanya melihat Buku pulsa & token.
+
+58. AKSES DARI HP & KEAMANAN JARINGAN (v2.12.2)
+Pemasangan baru hanya bisa dibuka di komputer kasir. Untuk memakai HP/tablet: Admin > Pengaturan, centang "Izinkan HP & tablet di Wi-Fi toko membuka kasir", Simpan, lalu tutup dan jalankan ulang kasir. Biarkan "wajib https://" tercentang: HP akan dialihkan ke alamat https:// (peramban menampilkan peringatan sertifikat sekali, pilih Lanjutkan). Alamat untuk HP tertulis di jendela hitam server (baris "HP + KAMERA SCAN"). Pemasangan lama tidak berubah sampai Anda mengubah pengaturan ini.
+
+59. PIN LEBIH KUAT, RESET AMAN, QRIS PER KASIR (v2.12.3)
+1) Pemilik dan mitra: PIN baru minimal 6 angka. Jika PIN Anda masih 4-5 angka, aplikasi mengingatkan untuk menggantinya (Admin > Pengaturan > Akun & PIN). PIN lama tetap bisa dipakai sampai diganti.
+2) "Hapus dan kembalikan ke contoh" kini meminta PIN pemilik. Sebelum menghapus, salinan database disimpan di folder data/cadangan (nama sebelum-reset-...). Untuk mengembalikannya: Pengaturan > Pulihkan database.
+3) Laporan > bulan yang dipilih: lihat "Pembayaran QRIS per kasir" dan cocokkan dengan mutasi rekening/e-wallet toko tiap akhir bulan.
+Catatan: berkas cadangan JSON masih berisi data PIN (disamarkan, tetapi bisa ditebak oleh orang yang memegangnya). Simpan flashdisk cadangan di tempat aman, dan pakai PIN 6 angka atau lebih.
+
+60. BACA GAMBAR LEBIH HATI-HATI, TOMBOL HP LEBIH BESAR (v2.12.4)
+Tidak ada yang perlu diatur. Jika setelah membaca gambar muncul catatan kuning tentang nomor tujuan, periksa dan isi nomor itu sebelum menyimpan. Tombol di Buku pulsa & token kini lebih besar di HP.
+
+61. SHIFT, REFERENSI QRIS, PEMULIHAN, LOGIN HP (v2.12.5)
+1) Tutup kasir kini mencakup semua penjualan sejak tutup kasir terakhir, jadi kasir yang lupa menutup kemarin tidak kehilangan penjualan kemarin.
+2) Saat pelanggan membayar QRIS, minta 4 digit akhir nomor referensi dari notifikasi dan ketik di kolom yang tersedia (boleh dikosongkan). Di Laporan, kolom "Tanpa ref." menunjukkan berapa transaksi QRIS tiap kasir yang tidak memiliki referensi; cocokkan dengan mutasi rekening.
+3) Di HP/tablet, layar pilih pengguna hanya menampilkan nama. "Lupa PIN" pemilik hanya bisa diproses dari komputer kasir.
+
+62. PERAPIHAN KODE & TES OTOMATIS (v2.12.6)
+Tidak ada yang berubah untuk pemakaian sehari-hari. Folder baru "tests" berisi tes otomatis; jalankan "python tests/jalankan-tes.py" setelah pembaruan jika ingin memastikan semuanya tetap berfungsi. Folder ini boleh dihapus. Catatan: perbarui.py tidak menyalin folder tests; ambil dari ZIP jika dibutuhkan.
+
+63. TRANSFER DAN TARIK TUNAI (v2.12.7)
+Buka menu Layanan di Kasir, pilih Transfer atau Tarik Tunai.
+- Transfer: isi bank/e-wallet tujuan, nomor rekening, nominal, lalu terima tunai nominal + biaya admin.
+- Tarik Tunai: pastikan transfer dari pelanggan (nominal + biaya) sudah masuk, lalu serahkan uang tunai sebesar nominal. Laci di Tutup kasir otomatis dihitung berkurang sebesar nominal.
+Biaya admin bawaan Rp5.000 dan bisa diubah di Pengaturan atau per transaksi.
+Catatan: rincian pecahan di menu Laci uang tidak ikut berubah otomatis (sama seperti top up); hitung ulang laci jika perlu.
+Transaksi dari menu Layanan tidak otomatis masuk ke Buku pulsa & token; catat di Buku secara terpisah bila Anda ingin riwayat pelanggan.
+
+64. LAYANAN OTOMATIS MASUK BUKU (v2.12.8)
+Menu Layanan (top up, pulsa, token, transfer, tarik tunai) sekarang otomatis mencatat juga di Buku pulsa & token, sehingga riwayat pelanggan dan untung usaha terisi sendiri. Jika Anda tetap mencatat manual di Buku, matikan di Pengaturan ("Transaksi dari menu Layanan ... otomatis dicatat juga di Buku") agar tidak tercatat dua kali.
+Ingat: menu Layanan hanya muncul bila "Tampilkan menu Top up & token lama" diaktifkan di Pengaturan.
+
+65. SATU TEMPAT UNTUK LAYANAN (v2.12.9)
+Menu Top up & token lama sudah dihapus. Catat pulsa, token, e-wallet, transfer, dan tarik tunai di Buku pulsa & token. Pisahkan uang layanan dari laci belanja (kotak atau amplop sendiri) dan catat saldo/kas di "kas usaha" Buku. Tutup kasir kini hanya menghitung belanja. Untuk Tarik tunai: pastikan transfer pelanggan (nominal + biaya) sudah masuk, lalu serahkan uang tunai sebesar nominal.
+
+66. NOMOR URUT DI BUKU (v2.12.10)
+Kolom "No." di Buku pulsa & token sekarang selalu berurutan 1, 2, 3, ... per bulan yang ditampilkan, dengan catatan terlama di atas dan yang terbaru di bawah. Setelah ada catatan yang dihapus, nomor tetap berurutan tanpa loncatan.
+
+67. SCROLLBAR BERKEDIP (v2.12.11)
+Scrollbar di tepi kanan yang muncul sesaat saat menekan tombol Kasir berulang sudah dihilangkan. Daftar barang dan keranjang tetap bisa digulir seperti biasa.
+
+68. LOG AKTIVITAS DAN CADANGAN HARIAN (v2.12.12)
+- Admin > Log aktivitas: daftar siapa melakukan apa dan kapan. Hanya pemilik yang bisa melihat. Klik "Periksa keutuhan" untuk memastikan log tidak diubah.
+- Cadangan dibuat otomatis tiap hari selama aplikasi berjalan (disimpan di folder data/cadangan). Cek di Pengaturan > Cadangan harian otomatis.
+- Pulihkan: pilih salinan, masukkan PIN pemilik. Data setelah waktu salinan tidak ikut kembali, tetapi log aktivitas tetap lengkap.
+- Penting: salinan ini berada di komputer yang sama. Agar aman dari kerusakan disk/hilang, aktifkan juga cadangan ke flashdisk/folder cloud di Pengaturan, atau salin folder backups secara berkala.
+- Setelah memperbarui, jalankan perbarui.py (atau ganti seluruh folder) agar file aktivitas.py ikut terpasang.
+
+69. TAMPILAN LOG AKTIVITAS (v2.12.13)
+Tampilan Log aktivitas dirapikan: pilih jenis kegiatan lewat chip di atas daftar, catatan dikelompokkan per hari. Fungsinya sama seperti sebelumnya.
+
+70. IKON LOG AKTIVITAS (v2.12.14)
+Menu Log aktivitas kini punya ikon di menu samping. Tidak ada yang perlu diatur.
+
+71. AUDIT LANJUTAN (v2.12.15)
+- Salinan harian hari ini diperbarui tiap 2 jam saat ada perubahan data, jadi jika terjadi error fatal sore hari, salinan hari itu hanya tertinggal sekitar 2 jam (salinan "Terbaru" tertinggal maksimal 30 menit).
+- File CSV yang dibuka di Excel aman dari rumus tersembunyi: bila ada teks diawali tanda = + - @, Excel menampilkannya apa adanya dengan tanda petik di depan.
+- Tidak ada yang perlu diatur.
+
+72. NAMA HARI DI GRAFIK HARIAN (v2.12.16)
+Di Laporan, keterangan grafik harian menampilkan nama hari sebelum tanggal.
+
+73. RODA MOUSE DI TABEL (v2.12.17)
+Roda mouse di atas tabel yang ada scrollbarnya menggulir tabel itu. Bila terasa tidak berfungsi, muat ulang halaman dengan Ctrl+F5 agar versi terbaru terpakai.
+
+74. RODA MOUSE DI TABEL (v2.12.18)
+Roda mouse di atas tabel menggulir tabel itu saja; setelah sampai ujung tabel, halaman ikut menggulir. Tekan Ctrl+F5 setelah memasang versi baru.
+
+75. TOMBOL ATAS HALAMAN ADMIN (v2.12.19)
+Barang masuk, Pinjaman, Tutup kasir, dan Ringkasan harian kini seragam dan berikon. Fungsinya sama.
+
+76. HALAMAN BARU DI ADMIN (v2.12.20)
+Barang masuk, Pinjaman, Tutup kasir, dan Ringkasan harian kini punya halaman sendiri di menu samping (di HP: tab di bagian atas Admin). Isi dan fungsinya sama seperti sebelumnya; Laporan tinggal Bulanan, Produk terlaris, Stok & belanja, dan Barang rusak.
+
+77. MENU ADMIN DIKELOMPOKKAN (v2.12.21)
+Menu samping Admin: kelompok Harian (Barang masuk, Pinjaman, Tutup kasir, Ringkasan harian) dan kelompok Kelola (Produk, Riwayat transaksi, Laporan, Keuangan, Log aktivitas, Pengaturan).
+
+78. URUTAN MENU (v2.12.22)
+Pengaturan > Urutan menu: tekan panah naik/turun untuk mengatur urutan menu Admin. Tombol "Kembalikan urutan awal" mengembalikan susunan bawaan. Hanya pemilik yang bisa mengubah, dan berlaku di semua perangkat.
+
+79. GRAFIK TREN PENJUALAN (v2.12.23)
+Laporan > Tren penjualan menampilkan grafik seluruh penjualan. Pilih Omzet atau Untung, lalu rentang 1M/3M/6M/YTD/1Y/Semua. Arahkan kursor ke grafik untuk melihat rincian per hari, minggu, atau bulan. Untung dihitung sama seperti tab Bulanan (sudah dikurangi rugi barang rusak). Hanya pemilik yang bisa melihatnya.
+
+80. TEMA WARNA (v2.12.24)
+Pengaturan > Tema warna. Pilih salah satu dari 6 tema, atau buat sendiri: pilih Gelap/Terang, atur 4 warna (latar, kartu, teks, aksen) atau tempel link Color Hunt / Realtime Colors / daftar kode hex (Huemint dan lainnya), cek pratinjau, lalu Pakai di perangkat ini. Teks harus cukup kontras agar terbaca; bila kurang, tekan Perbaiki otomatis. Tema berlaku per perangkat. Pemilik bisa menekan Jadikan bawaan toko agar perangkat lain yang belum memilih ikut memakainya.
+
+81. URUTKAN TABEL BUKU (v2.12.25)
+Di Buku pulsa & token, klik judul kolom (Nominal, Tanggal, Operator, Nama, Total, dan lain-lain) untuk mengurutkan. Klik lagi untuk membalik, klik ketiga kali untuk kembali ke urutan awal. Di HP pakai pilihan Urutkan di atas tabel.
+
+82. AUDIT LANJUTAN 2 (v2.12.26)
+Laporan audit untuk v2.12.15 sampai v2.12.25 ada di LAPORAN-AUDIT. Tiga perbaikan kecil; tidak ada temuan tingkat tinggi.
+
+83. TOMBOL GELAP/TERANG (v2.12.27)
+Tombol bulan/matahari mengingat tema terakhir untuk tiap mode, jadi berpindah gelap-terang tidak mengembalikan tema ke bawaan.

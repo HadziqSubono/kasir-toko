@@ -1,0 +1,545 @@
+CATATAN VERSI KASIR TOKO
+========================
+
+1.17.0
+------
+Keuangan: arus kas, aset, kesimpulan untung/rugi, tutup buku bulanan
+- Laporan > Keuangan: pilih bulan, aplikasi membaca uang masuk (penjualan, tambahan modal, pinjaman kembali) dan
+  uang keluar (belanja stok, biaya operasional, pembelian aset, prive, pinjaman kas, setoran top up/pulsa/token).
+- Kesimpulan dalam kalimat: UNTUNG / RUGI / IMPAS beserta rinciannya, dan status perputaran uang
+  (berjalan lancar, berputar tetapi kas terserap, perlu perhatian, atau berhenti), lengkap dengan penyebabnya.
+- Catat biaya operasional per kategori (listrik, sewa, gaji, dll.), prive, dan tambahan modal.
+- Aset toko (rak susun obat, etalase, dll.): dicatat dengan umur pakai, disusutkan per bulan.
+  Uang keluar tampil penuh di arus kas, tetapi laba hanya dikurangi penyusutannya.
+- Tutup buku bulanan setelah bulan berakhir: hasil disimpan, bulan itu terkunci. Bisa dibuka kembali. Ada peringatan
+  bila data penjualan/pembelian berubah setelah ditutup. Bisa dicetak.
+- Cadangan dan pemulihan ikut menyimpan biaya, aset, dan tutup buku.
+
+1.16.2
+------
+- Kartu produk bermode foto kini seperti Klik Indomaret: area foto persegi berlatar putih, foto ditampilkan utuh
+  (tidak dipotong), baik foto tinggi, lebar, maupun persegi. Pratinjau di form produk juga utuh.
+
+1.16.1
+------
+- Di kasir, barang yang stoknya habis selalu tampil paling bawah (seperti Shopee). Urutan di dalam tiap kelompok
+  tidak berubah, dan urutan tidak melompat saat barang dimasukkan ke keranjang.
+
+1.16.0
+------
+Isi barcode lebih cepat
+- Admin > Produk: tombol "Isi barcode (N)" membuka antrean barang yang belum punya barcode. Aplikasi menampilkan
+  satu barang besar-besar; scan barcode-nya (alat scanner atau kamera HP), otomatis tersimpan dan lanjut ke barang
+  berikutnya. Barang yang sering dibeli didahulukan.
+- Tombol Lewati, "Tidak punya barcode" (barang curah, tidak muncul lagi di antrean), dan pencarian barang di antrean.
+- Barcode kembar ditolak dengan pesan nama barang yang sudah memakainya.
+- Filter baru "Belum ada barcode" di daftar produk.
+Tempel gambar produk
+- Di form Tambah/Ubah produk: salin gambar dari peramban (klik kanan > Salin gambar), tekan Ctrl+V.
+  Juga ada tombol "Tempel gambar" dan seret-lepas gambar ke kotak foto. Gambar otomatis diperkecil.
+
+1.15.0
+------
+Laci uang per pecahan + saran kembalian
+- Aplikasi mencatat jumlah lembar uang di laci: 100.000, 50.000, 20.000, 10.000, 5.000, 2.000, 1.000 (koin tidak dihitung).
+- Tombol "Laci" di kasir: hitung awal saat buka kasir, hitung ulang kapan saja (riwayat hitung ulang tersimpan).
+- Saat bayar tunai muncul "Terima" dan "Kembalikan" per pecahan. Kembalian dipilih agar sedikit lembar tetapi
+  menghemat pecahan yang hampir habis (menyeimbangkan laci). Kasir bisa menekan "ubah" untuk mengatur sendiri.
+- Uang diterima otomatis dianggap 1 lembar pas; ubah bila customer membayar dengan beberapa lembar.
+- Jika pecahan di laci kurang: muncul peringatan dan saran terdekat, transaksi tetap bisa dilanjutkan.
+- Layar sukses menampilkan "Berikan: 1x50.000 + ...". Batal transaksi mengembalikan isi laci.
+- Cadangan/pemulihan ikut menyimpan data laci.
+
+1.14.0
+------
+Satuan bertingkat (kemasan): contoh telur = butir, rak (isi 30), ikat (isi 180)
+- Admin > Produk > Tambah/Ubah: bagian "Satuan lain / kemasan" (nama, isi berapa satuan dasar, harga jual sendiri).
+  Maksimal 5 satuan lain per barang. Stok SELALU disimpan dalam satuan dasar (butir) dan tampil bertingkat,
+  mis. "1 ikat 3 rak" di tabel Produk.
+- Kasir: kartu barang punya tombol kecil "+ rak 50.000" dan "+ ikat 290.000". Satu barang bisa ada di keranjang
+  dalam beberapa satuan sekaligus (mis. 3 rak + 1 ikat + 5 butir). Stok dipotong sesuai isi (rak = 30 butir) dan
+  dicek bersama, jadi tidak bisa menjual lebih dari stok. Harga tiap satuan bisa diubah seperti biasa (izin pemilik).
+- Struk dan laporan memakai nama "Telur (rak)", "Telur (ikat)" sehingga terpisah dari penjualan per butir.
+  Batalkan transaksi mengembalikan stok sesuai isi satuan.
+- Barang masuk: isi kolom Satuan pada baris nota dengan nama kemasan (mis. ikat). Stok masuk = jumlah x isi,
+  harga modal dihitung per satuan dasar otomatis (3 ikat Rp810.000 -> modal Rp1.500/butir). Harga jual tidak
+  diubah otomatis untuk pembelian per kemasan. Riwayat pembelian kini menyimpan & menampilkan satuan belinya
+  (juga di Excel unduhan). Hapus nota + kurangi stok memperhitungkan isi satuan.
+- Ikut dalam cadangan JSON dan pulihkan. Daftar belanja/terlaris menghitung penjualan kemasan dengan benar.
+- Berkas berubah: server.py, index.html. Tabel dan kolom baru dibuat otomatis; data lama tidak berubah.
+
+1.13.0
+------
+- Riwayat pembelian: tombol "Hapus nota ini" (di rincian nota) dan "Hapus yang dipilih" (untuk beberapa nota
+  yang dicentang). Hanya pemilik. Saat menghapus ada pilihan "Sekaligus kurangi stok sesuai isi nota": bila
+  tidak dicentang, stok tetap (hanya riwayat yang hilang). Stok tidak turun di bawah 0; harga modal/jual tidak
+  dikembalikan. Penghapusan tidak bisa dibatalkan. Berkas berubah: server.py, index.html.
+
+1.12.0
+------
+- Riwayat pembelian: tiap nota punya kotak centang, ada "Pilih semua", dan tombol "Unduh yang dipilih (Excel)".
+  Pilih bentuk file: "Tiap nota satu sheet" (maks 30 nota) atau "Gabung jadi satu sheet" (semua barang dalam satu
+  daftar). Menggantikan tombol "Unduh semua riwayat". Berkas berubah: index.html, server.py.
+
+1.11.1
+------
+- Grafik harian: tooltip diperbaiki. Sebelumnya memakai tooltip bawaan browser yang lambat dan tidak muncul di HP.
+  Kini kotak info langsung muncul saat kursor diarahkan (atau ketuk di HP / fokus keyboard) ke kolom hari mana pun,
+  termasuk hari tanpa batang yang tinggi (area sentuh satu kolom penuh).
+
+1.11.0
+------
+- Laporan Bulanan: grafik harian di atas tabel. Batang = omzet per hari, garis = untung bersih per hari
+  (sudah dikurangi rugi barang rusak). Arahkan kursor/tekan batang untuk melihat angka hari itu. Mengikuti
+  mode terang/gelap, tanpa pustaka tambahan, ikut tercetak. Berkas berubah: index.html, server.py.
+
+1.10.0
+------
+Barang rusak / hilang / kedaluwarsa
+- Admin > Laporan > "Barang rusak": tombol "+ Catat barang rusak" (barang, jumlah, alasan, catatan). Alasan: rusak,
+  kedaluwarsa, hilang, dipakai sendiri/keluarga, lainnya. Stok berkurang otomatis (tidak bisa melebihi stok).
+- Kerugian dihitung dari harga modal saat dicatat dan MENGURANGI untung: Laporan Bulanan kini menampilkan
+  "Untung bersih" (sudah dikurangi rugi barang rusak), tile "Rugi barang rusak", baris pengurang di tabel total,
+  dan di CSV. Ringkasan harian (WhatsApp) juga memakai untung yang sudah dikurangi.
+- Catatan bisa dibatalkan (dicoret, stok dikembalikan). Hanya pemilik yang bisa mencatat/membatalkan.
+- Ikut dalam cadangan JSON; tidak terhapus oleh "Reset". Barang tanpa harga modal dicatat rugi Rp 0 (diberi peringatan).
+- Berkas berubah: server.py, index.html (jalankan perbarui.py). Tabel baru dibuat otomatis.
+
+1.9.0
+-----
+Barang masuk
+- Baca foto nota: orientasi foto kini diperbaiki otomatis. Tanda rotasi dari kamera HP dipatuhi, dan bila hasil
+  baca kosong/buruk, aplikasi mencoba foto diputar 90/180/270 derajat lalu memakai hasil terbaik. Foto tidur
+  (landscape) atau terbalik tidak perlu diputar manual lagi.
+- Riwayat pembelian: setiap nota punya tombol "Unduh Excel nota ini", dan ada "Unduh semua riwayat (Excel)"
+  (satu sheet per nota, maks 30 nota terbaru). Berlaku juga untuk nota yang sudah disimpan.
+  Catatan: satuan tidak tersimpan di riwayat, jadi di Excel tertulis PCS; harga jual yang tersimpan ikut terisi.
+- Berkas yang berubah: nota.py, index.html, server.py (tidak perlu pasang apa pun; jalankan perbarui.py).
+
+1.8.3
+-----
+- Kolom pencarian kasir: setelah Enter memasukkan barang ke keranjang, teks pencarian TIDAK dihapus lagi.
+  Tekan Enter berulang untuk menambah jumlah (mis. clevo + Enter x3 = 3 buah). Teks ikut terpilih, jadi
+  mengetik atau scan barcode berikutnya otomatis menimpanya. Esc menghapus pencarian.
+
+1.8.2
+-----
+- "Sering dibeli" tidak lagi memakan tempat di atas daftar barang; kini menjadi kategori (chip) setelah "Semua"
+  (muncul bila sudah ada minimal 3 barang favorit; urut dari yang paling sering dibeli).
+- Kategori baru "Baru ditambah": menampilkan 30 barang terakhir yang diinput, yang terbaru di paling atas.
+  Juga tersedia di filter kategori Admin > Produk.
+- Pencarian tetap bekerja di dalam kategori tersebut.
+
+1.8.1
+-----
+- Perbaikan tampilan: scrollbar vertikal kecil yang muncul di samping tab Admin (Produk/Riwayat/Laporan/Pengaturan) dihilangkan.
+
+1.8.0
+-----
+Barang masuk (rekap nota pembelian)
+- Admin > "Barang masuk": tabel nota per toko/supplier dengan kolom seperti Excel Anda (nama, jumlah,
+  satuan, total nota, modal per satuan, harga jual). Jumlah boleh rumus (12*6); modal/satuan dan saran
+  harga jual (modal + untung %, dibulatkan ke 100) dihitung otomatis.
+- Tiap baris dicocokkan dengan barang di database: Cocok (nama sama), Mirip (harus dikonfirmasi: Pakai ini /
+  Barang baru / Cari lain), atau Barang baru (kategori bisa dipilih). Simpan terkunci selama ada baris "Mirip".
+- "Simpan & tambah stok": stok bertambah, harga modal diperbarui, harga jual berubah hanya bila diisi;
+  barang baru otomatis dibuat. Semua atau tidak sama sekali (jika ada kesalahan, tidak ada yang berubah).
+- Impor Excel (.xlsx dengan susunan kolom Anda, banyak lembar = banyak nota; "Harga fix" dibaca sebagai harga jual)
+  dan Unduh Excel (susunan kolom sama, lengkap dengan rumus dan subtotal).
+- Baca foto nota (OCR): butuh pembaca gambar yang sama dengan menu Top up (pip install rapidocr-onnxruntime
+  pillow numpy). Hasilnya DRAF yang wajib diperiksa; baris kurang yakin diberi garis kuning.
+- Riwayat pembelian tersimpan (ikut cadangan JSON) dan tidak terhapus oleh "Hapus semua data toko".
+- File baru nota.py (ikut diperbarui oleh perbarui.py).
+
+1.7.0
+-----
+Pencatatan pinjaman uang kas
+- Admin > tombol "Pinjaman" (atau Laporan > Pinjaman): catat saat uang laci dipinjam keluarga/orang lain
+  dan saat dikembalikan. Sisa pinjaman dihitung per orang; ada total "Belum dikembalikan" dan tombol
+  "Salin rekap" untuk dikirim lewat WhatsApp. Nama ditulis sama otomatis (Ibu = ibu).
+- Pengembalian tidak boleh melebihi sisa; catatan salah dibatalkan (dicoret, tidak dihapus).
+- Tutup kasir ikut menghitung: uang seharusnya = modal + penjualan - uang kas dipinjam + pengembalian,
+  jadi laci yang berkurang karena dipinjam tidak lagi tampil sebagai selisih.
+- Hanya pemilik yang bisa mencatat dan melihat. Ikut cadangan JSON dan salinan database;
+  "Hapus semua data toko" TIDAK menghapus catatan pinjaman.
+- Perbaikan server: isi permintaan yang tidak dipakai kini dibuang, mencegah galat "server bermasalah"
+  pada permintaan berikutnya (terlihat setelah membatalkan catatan).
+
+1.6.0
+-----
+Animasi halus (semua di bawah 0,4 detik, tidak menghalangi ketukan berikutnya)
+- Kartu barang dan tombol sedikit menyusut saat ditekan; baris baru di keranjang meluncur masuk,
+  angka jumlah "membal" saat bertambah, total belanja berhitung mulus.
+- Pembayaran berhasil: tanda centang tergambar, kembalian berhitung naik.
+- Jendela dialog muncul dengan pudar dan skala halus; pindah Kasir/Admin dan tab Admin bertransisi singkat.
+- Notifikasi keluar memudar; titik status berdenyut saat koneksi bermasalah; layar masuk punya animasi logo.
+- Sakelar: Pengaturan > Animasi (Hidup/Mati, per perangkat). Otomatis mati bila sistem memakai
+  "kurangi gerakan". Tidak ada animasi hapus baris (baris langsung hilang).
+
+1.5.0
+-----
+Foto produk (opsional)
+- Admin > Produk > Tambah/Ubah: "Pilih / ambil foto" (dari galeri atau kamera HP). Foto otomatis diperkecil
+  (maks 480 px, puluhan KB) di browser sebelum disimpan.
+- Pengaturan > Tampilan kasir: "Ringkas" (teks saja, BAWAAN) atau "Dengan foto". Produk tanpa foto tampil
+  sebagai kotak berinisial dengan warna per kategori.
+- Foto tersimpan di database, jadi ikut salinan otomatis harian dan salinan flashdisk. Berkas JSON
+  ("Unduh cadangan") TIDAK memuat foto; memulihkan dari JSON menghapus foto yang ada.
+- Foto dimuat bertahap dan di-cache browser agar layar kasir tetap cepat. Foto tidak dicetak di struk.
+
+1.4.0
+-----
+Kerapian
+- Tampilan "memuat" kini berupa kerangka halus (bukan teks "Memuat..."); error saat memuat daftar
+  tampil di tempat daftar, bukan hanya notifikasi sesaat.
+- Pesan error berbahasa awam: server tak terjangkau, server bermasalah, dan "Fitur belum dikenal server"
+  (artinya program server belum diperbarui: jalankan perbarui.py lalu mulai ulang).
+- Kontras teks pendukung (placeholder, keterangan kecil, harga coret) dinaikkan agar terbaca di cahaya terang.
+- Layar sentuh: tombol, tab, dan tautan minimal 44 px; fokus keyboard terlihat jelas.
+- Admin di HP: tabel (produk, riwayat, laporan, tutup kasir) tampil sebagai kartu tanpa geser samping;
+  ringkasan angka dan tab dipadatkan.
+
+1.3.0
+-----
+Kejelasan kerja harian
+- Tutup kasir: tombol di Admin, atau lewat "Keluar" (pilih "Tutup kasir lalu keluar"). Aplikasi
+  menghitung penjualan kasir itu sejak tutup kasir terakhir; isi modal awal dan uang fisik di laci,
+  selisih (lebih/kurang/pas) tampil langsung. Ringkasan bisa disalin. Pemilik melihat riwayatnya di
+  Admin > Laporan > Tutup kasir.
+- Urungkan: menghapus barang atau mengosongkan keranjang bisa dibatalkan lewat tombol "Urungkan" di notifikasi.
+- "Struk terakhir": cetak ulang struk transaksi terakhir langsung dari layar kasir (hilang saat keluar akun).
+- Titik status di header: hijau = tersambung; kuning/merah bila koneksi putus atau cadangan flashdisk bermasalah.
+- Tombol Keluar kini punya 3 pilihan: Tutup kasir lalu keluar, Keluar saja, Batal.
+
+1.2.1
+-----
+Tampilan kasir ringkas
+- Keranjang kini area utama di layar kasir: daftar belanja memanjang, total besar, pembayaran
+  dipadatkan (uang pas, nominal cepat, kembalian, tombol Tahan dan Bayar dalam satu blok).
+- Kartu barang lebih padat; stok hanya tampil bila menipis ("Sisa 3") atau habis.
+- Tampilan HP dirapikan: lebih banyak barang terlihat, header tidak lagi memotong nama toko.
+- Pintasan keyboard di komputer: F2 cari barang, F8 kolom uang diterima, F9 bayar, / cari.
+- Tombol "Layanan" berganti nama menjadi "Top up".
+- Tombol Hapus barang di tabel Admin dibuat lebih tenang agar tidak salah tekan.
+Identitas toko
+- Logo toko (Admin > Pengaturan > Toko): tampil di header dan di struk.
+- Kartu "Langkah awal" di Admin untuk pemilik: isi barang, nama+logo, akun kasir, cadangan flashdisk,
+  kode pemulihan PIN. Bisa disembunyikan.
+- Catatan: logo tidak ikut berkas cadangan JSON; unggah ulang bila memulihkan ke komputer baru.
+
+1.2.0
+-----
+Lupa PIN pemilik
+- Saat akun pemilik dibuat, aplikasi menampilkan kode pemulihan (PL-XXXX-XXXX-XXXX) sekali saja.
+  Layar masuk punya tombol "Lupa PIN?": kode itu mengatur ulang PIN tanpa perintah terminal.
+  Kode sekali pakai; setelah dipakai, kode baru langsung ditampilkan.
+- Tanpa kode: "Bantuan penerbit" membuat kode permintaan untuk dikirim lewat WhatsApp; penerbit
+  membalas kunci reset (berlaku 2 hari, sekali pakai).
+- Admin > Pengaturan > Akun & PIN: tombol "Buat kode pemulihan PIN" (untuk akun pemilik yang sudah ada).
+- Kasir yang lupa PIN: pemilik mengaturnya di Admin seperti biasa.
+Tombol Keluar kini meminta konfirmasi dulu agar tidak keluar tidak sengaja.
+Lisensi
+- Masa uji coba 30 hari sejak pemasangan; sesudahnya transaksi baru dikunci sampai pemilik
+  memasukkan kunci lisensi (data, laporan, dan cadangan tetap bisa dibuka).
+- Kunci lisensi terikat pada ID pemasangan (KT-XXXX-XXXX-XXXX) dan diperiksa tanpa internet.
+- Admin > Pengaturan > Tentang aplikasi > Lisensi: lihat status, salin ID, tempel kunci,
+  atau minta kunci lewat WhatsApp. Peringatan muncul 7 hari sebelum uji coba habis.
+
+1.1.1
+-----
+Paket bersih untuk dibagikan
+- Tidak ada lagi data/daftar barang toko tertentu di dalam paket. Saat membuat akun pertama,
+  pemilik memilih "contoh barang" (35 barang umum) atau "mulai kosong".
+- Sertifikat HTTPS dibuat unik untuk tiap komputer (tanpa kunci bersama), dengan pembuat
+  bawaan bila openssl tidak ada. Folder sertifikat-bawaan dihapus.
+- Pembaruan (perbarui.py) tidak lagi menyentuh seed.json.
+- Keadaan toko kosong menampilkan petunjuk "Belum ada barang".
+- Tombol masukan terhubung ke WhatsApp pengembang.
+
+1.1.0
+-----
+Akun & keamanan
+- Login per orang (Pemilik / Kasir) dengan PIN sendiri, menggantikan satu PIN admin.
+- Kasir tidak melihat harga modal/untung dan tidak bisa membuka Admin.
+- Ubah harga oleh kasir memerlukan PIN pemilik (bisa dilonggarkan di Pengaturan).
+- Nama kasir tercatat di struk, riwayat, dan ringkasan harian; pembatalan mencatat pembatalnya.
+- Reset PIN pemilik lewat: python server.py --reset-pin
+
+Kasir
+- Transaksi "Tertahan" disimpan di server dan terlihat di semua perangkat.
+
+Data
+- Cadangan otomatis ke flashdisk / folder lain, dengan peringatan jika gagal.
+
+Pemasangan
+- Pemasang sekali klik untuk Windows (jalan otomatis, firewall, anti-tidur, pintasan)
+  dan Linux (layanan systemd). Lihat folder "pemasangan" dan PANDUAN-PEMASANGAN.html.
+- Pembaruan aman dengan perbarui.py / 4-PERBARUI-WINDOWS.bat (data tidak tersentuh,
+  ada cadangan otomatis dan opsi kembali ke versi sebelumnya).
+- Halaman "Tentang aplikasi" (versi, alamat HP) dan tombol kirim saran/masalah.
+- Server tidak jalan ganda; jalan tanpa jendela dan mencatat ke data/server.log.
+
+1.0
+---
+Versi awal: kasir, stok, barcode (scanner & kamera HP), layanan top up, laporan,
+struk 58/80mm, ringkasan harian WhatsApp, batal transaksi, tahan transaksi.
+
+2.0.0 - Tampilan baru
+- Seluruh tampilan diganti: warna teal, font Inter (bila terpasang; jika tidak, font sistem), kartu membulat, chip kategori berbentuk pil.
+- Keranjang bukan lagi gaya struk: panel bersih, total besar, tombol Bayar besar (56px).
+- Foto produk tampil utuh di kotak putih persegi; kartu dalam keranjang diberi cincin hijau.
+- Tombol nominal cepat dibuat lebih besar dan membungkus baris di layar lebar.
+- Fungsi tidak berubah. Cetak struk tidak terpengaruh (tema hanya untuk layar).
+- Belum: menu samping kiri (rail) seperti di rancangan; mode gelap belum didesain ulang.
+
+2.1.0 - Menu samping kiri
+- Di laptop/komputer (layar lebar), menu pindah ke samping kiri: Kasir, lalu bagian Admin: Produk, Riwayat transaksi, Laporan, Keuangan, Pengaturan.
+- Status koneksi, jam, nama pengguna, tombol Keluar, dan tombol tema ada di bagian bawah menu.
+- Keuangan kini bisa dibuka langsung dari menu.
+- Di HP tetap memakai bilah atas (Kasir / Admin).
+
+2.2.0 - Layout Keuangan baru
+- Judul dan tombol (bulan, + Biaya, + Beli aset, + Tambah modal, + Prive, Cetak, Tutup buku) dipindah ke bagian atas halaman.
+- Kesimpulan bulan ini jadi kartu besar: label Untung/Rugi, status perputaran uang, penjelasan, dan 4 angka ringkas (Omzet, Untung/Rugi bersih, Kas bersih, Uang di stok).
+- Laba rugi dan Arus kas tampil berdampingan dalam kartu; Aset toko dan Catatan biaya juga dalam kartu.
+- Cetak laporan tidak berubah.
+
+2.2.1 - Font Inter tertanam
+- Font Inter (tebal 400-800) sekarang ikut tertanam di dalam aplikasi, jadi tampil sama di semua komputer dan HP tanpa perlu internet atau instal font.
+- Sebelumnya Inter hanya terpakai jika sudah terpasang di perangkat; kalau tidak, tampil Segoe UI.
+- Ukuran index.html bertambah sekitar 220 KB.
+
+2.3.0 - Bagian atas kasir lebih bersih
+- Di laptop, tombol Top up, Laci, dan Tertahan di samping kolom pencarian dipindah ke menu samping kiri: "Top up & token" dan "Laci uang" (selalu ada), serta "Tertahan" dengan angka jumlahnya (muncul hanya saat ada transaksi yang ditahan).
+- Ketiganya bisa dibuka dari halaman mana pun, termasuk saat di Admin.
+- Di HP, tombol tetap di samping kolom pencarian seperti sebelumnya.
+
+2.3.1 - Status koneksi dan pengguna di samping pencarian
+- Di laptop, status koneksi (Tersambung / Terputus / Cadangan bermasalah, berwarna hijau/merah/kuning) dan nama pengguna yang login (misalnya "Pemilik · Budi" atau "Kasir · Ani") tampil di kanan kolom pencarian.
+- Di menu kiri bagian bawah tinggal jam, tombol Keluar, dan tombol tema.
+- Di HP tidak berubah.
+
+2.3.2 - Seret-lepas foto nota lebih jelas
+- Di Barang masuk, saat Anda menyeret foto nota ke jendela, muncul lapisan besar "Lepas foto nota di sini" (seperti seret foto produk), jadi tidak perlu membidik kotak kecil.
+- Gambar yang diseret langsung dari halaman web (bukan berkas) kini juga diterima. Bila situs menolak, muncul petunjuk memakai "Salin gambar" lalu Ctrl+V.
+- Tetap bisa: klik kotak, tempel Ctrl+V, atau seret berkas Excel.
+
+2.4.0 - Satuan dan varian bisa diatur langsung di Barang masuk
+- Setiap baris nota punya tombol "Atur satuan / varian". Isi satuan dasar (terkecil, mis. sachet), harga jualnya, lalu satuan lain
+  (mis. pak isi 6, box isi 60) dengan harga jual masing-masing. Maksimal 5 satuan lain.
+- Pilih "Di nota ini barang dibeli per" (sachet / pak / box). Stok masuk dan modal per satuan dasar dihitung otomatis
+  (mis. 2 box = 120 sachet).
+- Berlaku untuk barang baru (dibuat lengkap dengan satuannya) dan barang yang sudah ada (satuan baru ditambahkan / diubah).
+- Contoh: KUKUBIMA ANGGUR 4,5 GR 6*10 bisa dijual per sachet, per pak, dan per box dari satu barang.
+
+2.5.0 - Pindah seluruh data antar perangkat (laptop <-> HP)
+- Admin > Pengaturan > Cadangan data: tombol "Unduh database lengkap" dan "Pulihkan database lengkap".
+- Berkas kasir-toko.db membawa SEMUA: barang & satuan, foto produk, transaksi, akun & PIN, keuangan, logo, pengaturan, ID lisensi.
+  (Cadangan JSON lama tidak membawa foto, logo, dan lisensi.)
+- Memulihkan mengganti seluruh isi perangkat tujuan. Salinan pengaman isi sebelumnya disimpan otomatis di data/cadangan/sebelum-pindah-*.db.
+- Berkas divalidasi dulu (harus database Kasir Toko yang utuh dan punya akun pemilik). Setelah pulih, masuk dengan akun dan PIN dari perangkat asal.
+- Pengaturan folder cadangan flashdisk dari laptop tidak ikut (dikosongkan di perangkat tujuan).
+
+2.5.1 - Perbaikan kecil
+- Cincin fokus/menyala pada tombol Uang pas dan nominal cepat tidak lagi terpotong di sisi kiri dan atas (penyebab: mask & overflow pada baris tombol).
+
+2.6.0 - Margin keuntungan (%) per produk
+- Admin > Produk: kolom baru "Margin" (untung dibagi harga jual). Ikut berubah langsung saat harga jual diedit. Merah = rugi, oranye = margin tipis (di bawah 10%). Arahkan kursor ke angkanya untuk melihat markup dari modal.
+- Laporan > Produk terlaris: kolom Margin per barang (dari penjualan nyata di periode itu), kartu "Margin rata-rata", opsi urut "margin tertinggi / terendah", peringatan jumlah barang bermargin tipis, dan kolom Margin % di CSV.
+- Laporan > Bulanan: tabel "10 barang paling menguntungkan" kini punya kolom Margin.
+- Barang tanpa harga modal ditampilkan "-" dan tidak dihitung, supaya persentase tidak menyesatkan.
+
+2.6.1 - Modal per varian/satuan kemasan
+- Form produk (Satuan lain / kemasan): di bawah tiap varian tampil "Modal Rp 48.000 (2.000 x 24) - untung Rp 7.000 (12,7%)". Modal varian = modal satuan dasar x isi. Merah bila harga jual varian di bawah modalnya (RUGI). Ikut berubah langsung saat modal atau harga diedit.
+- Tabel Admin > Produk: tiap varian menampilkan modalnya ("dus (24) - modal 48.000").
+- Editor satuan di Barang masuk: modal varian dihitung dari isi nota (total / jumlah x isi).
+
+2.7.0 - Metode pembayaran QRIS
+- Pengaturan > QRIS toko: unggah gambar QRIS (PNG/JPG) dan nama merchant. Bisa diganti atau dihapus.
+- Layar kasir: muncul pilihan Tunai | QRIS. Pada QRIS, gambar QRIS dan total tampil, kasir menekan Bayar setelah dana terlihat masuk.
+- QRIS tidak menyentuh laci uang: tanpa uang diterima/kembalian, tidak mengubah pecahan laci.
+- Tutup kasir: "Seharusnya di laci" hanya menghitung tunai; QRIS ditampilkan terpisah. Riwayat tutup kasir menyimpan total QRIS.
+- Struk, riwayat, dan Keuangan (baris "Di antaranya lewat QRIS") menandai transaksi QRIS.
+- Membatalkan transaksi QRIS: pengembalian dana ke pembeli dilakukan manual.
+- Ini QRIS statis (tanpa konfirmasi otomatis). Konfirmasi otomatis butuh layanan payment gateway.
+
+2.7.1 - Ikon tab browser (favicon)
+- Tab browser kini memakai ikon struk biru, bukan globe. Bila logo toko sudah diunggah (Pengaturan > Logo toko), logo itu otomatis jadi ikon tab.
+
+2.7.2 - Kategori barang baru di Barang masuk
+- Barang yang belum ada di database kini langsung menampilkan pilihan "Kategori" di baris nota (sebelumnya hanya muncul setelah menekan "jadikan barang baru", sehingga barang baru jatuh ke "Lainnya").
+
+2.8.0 - Promo beli gratis
+- Pengaturan > Promo beli gratis: atur aturan, mis. beli 2 Sabun Naso gratis 1 Piring. Bisa berlaku kelipatan (beli 4 dapat 2) atau sekali per transaksi; bisa dimatikan atau dihapus.
+- Keranjang kasir: hadiah muncul otomatis (baris hijau "GRATIS") dan ada petunjuk "Tambah 1 lagi, dapat gratis ...".
+- Hadiah dicatat di transaksi dengan harga 0: stok hadiah berkurang, modalnya tetap dihitung (mengurangi untung), struk menulis GRATIS.
+- Bila stok hadiah kurang, hadiah diberikan sebanyak stok yang ada.
+- Pembatalan transaksi mengembalikan stok hadiah. Promo ikut tersimpan di cadangan.
+
+2.8.1 - Pemasang Windows lebih sabar
+- Pemasang menunggu server sampai 2 menit (sebelumnya 20 detik) dan menampilkan titik kemajuan, sehingga tidak lagi menampilkan "belum merespons" palsu saat start pertama lambat.
+- Browser dibuka lewat explorer.exe supaya terbuka di browser pengguna biasa walau pemasang berjalan sebagai Administrator.
+
+2.8.2 - Jalan otomatis Windows tanpa pythonw
+- Pada sebagian komputer (mis. Python 3.14) pintasan berbasis pythonw.exe tidak menjalankan server. Pemasang kini membuat peluncur senyap (pemasangan\kasir-senyap.vbs) yang menjalankan python.exe biasa dengan jendela tersembunyi, dan pintasan Startup memanggil peluncur itu.
+
+2.9.0 - Buku pulsa & token + data pelanggan
+- Menu baru "Buku pulsa & token" (menu samping, atau tombol "Buku" di layar kasir pada HP). Isinya seperti buku penjualan pulsa: No, Tgl, Nomor tujuan, Nominal, Operator, Keterangan, ditambah jenis (Pulsa, E-wallet, Token listrik, Lainnya).
+- Hanya mencatat: tidak mengubah kas, laci, stok, atau laporan untung. Fitur "Top up & token" lama tetap ada untuk transaksi yang masuk kas.
+- Pelanggan: isi nama saat mencatat, lalu tersimpan. Mengetik nomor yang pernah dicatat langsung mengisi nama, jenis, operator, dan nominal terakhir. Tab "Pelanggan" menampilkan daftar, jumlah transaksi, total nominal, dan tombol "Catat lagi".
+- Nomor dinormalkan (+62 812-xxx menjadi 0812xxx) sehingga nomor yang sama dikenali walau ditulis berbeda.
+- Pilih bulan, cari, unduh CSV, dan cetak. Kasir boleh mencatat; mengubah dan menghapus hanya pemilik.
+- Data ikut tersimpan di cadangan dan pemulihan.
+
+2.10.0 - Pembukuan usaha pulsa & token terpisah dari toko
+- Peran baru "Mitra pulsa & token" (Pengaturan > Akun): akun khusus pemilik usaha pulsa/token. Bisa memakai kasir, Buku pulsa & token, dan laporan usahanya, tetapi tidak membuka Admin toko.
+- Setiap catatan kini punya Dibayar pelanggan (harga jual) dan Modal; untung = dibayar - modal. Kasir cukup mengisi dibayar; modal terisi otomatis dari catatan terakhir (jenis, operator, nominal yang sama) dan tidak terlihat oleh kasir.
+- Tab "Usaha & untung" (pemilik toko dan mitra): untung per bulan dan per jenis, modal usaha, total untung, untung yang sudah diambil, untung yang bisa diambil, dan saldo usaha. Tombol Tambah modal, Ambil untung (tidak boleh melebihi untung tersedia), Tarik modal.
+- Semua ini terpisah dari penjualan toko: tidak masuk kas, laci, stok, atau laporan untung toko.
+- Menu "Top up & token" lama disembunyikan (transaksinya masuk kas toko). Bisa diaktifkan lagi di Pengaturan.
+- Modal dan penarikan ikut tersimpan di cadangan dan pemulihan.
+
+v2.11.0
+- Buku pulsa & token: isi otomatis dari screenshot. Tempel gambar (Ctrl+V), seret ke kotak, atau tekan "Pilih gambar".
+- Membaca jenis, penyedia, nomor tujuan, nama, nominal, dan tanggal. Bukti kirim uang DANA: nomor "DANA Account" penerima dipakai sebagai tujuan, "DANA ID" pengirim yang disamarkan diabaikan.
+- Dibayar pelanggan dan Modal tidak diisi dari gambar (terisi dari catatan terakhir bila ada). Periksa dulu sebelum Catat.
+
+v2.11.1
+- Layar PIN login didesain ulang: judul "Verifikasi PIN", ikon gembok, kolom PIN, tautan "Lupa PIN?", tombol Lanjut (aktif setelah 4 angka), dan tombol angka di layar (nyaman di HP/tablet). Keyboard fisik tetap bisa dipakai.
+
+v2.12.0
+- Efek gerak memakai GSAP, Motion, dan Lenis: kartu barang & baris tabel muncul berurutan dan perpindahan halaman halus (GSAP), jendela & notifikasi memantul halus (Motion), gulir halus di Admin dan Buku pulsa (Lenis).
+- Pustaka dimuat dari folder vendor/ (jalankan python ambil-pustaka.py sekali) atau otomatis dari CDN bila ada internet. Tanpa pustaka, kasir memakai animasi bawaan seperti sebelumnya.
+- Mati otomatis bila "kurangi gerakan" aktif atau animasi dimatikan di Pengaturan.
+
+v2.12.1 (perbaikan hasil audit, Tahap 1)
+- Harga modal barang tidak lagi sampai ke akun kasir dan mitra di respons mana pun (termasuk setelah penjualan dan pesan stok habis).
+- Tutup kasir: pinjaman kas hanya dihitung pada akun yang mencatatnya, tidak lagi dibebankan ke semua kasir.
+- Penjualan yang terkirim dua kali (klik ganda, jaringan lambat) hanya tercatat sekali.
+- Akun mitra tidak bisa lagi menjual di kasir toko, melihat laci uang, atau menutup kasir. Buku pulsa & token tetap berfungsi.
+- Validasi angka: jumlah desimal atau terlalu besar ditolak dengan pesan jelas (sebelumnya error 500 atau dipotong diam-diam).
+- Buku pulsa & token: tanggal harus wajar (2020 sampai besok) dan nomor tujuan maksimal 30 karakter.
+
+v2.12.2 (perbaikan hasil audit, Tahap 2: keamanan jaringan)
+- Pemasangan baru: kasir hanya bisa dibuka di komputer kasir. HP/tablet diizinkan lewat Pengaturan > "Izinkan HP & tablet di Wi-Fi toko membuka kasir" (mulai ulang kasir setelah mengubahnya). Pemasangan lama tetap seperti sebelumnya (HP tetap bisa) sampai pemilik mengubahnya.
+- Opsi baru "HP & tablet wajib memakai alamat https://": alamat http:// dari perangkat lain dialihkan ke https:// agar PIN tidak bisa disadap. Aktif otomatis di pemasangan baru.
+- Koneksi yang diam ditutup otomatis setelah 30 detik; maksimal 24 koneksi bersamaan per perangkat dan 120 total, sehingga satu perangkat tidak bisa membuat kasir macet.
+- Efek GSAP/Motion/Lenis kini hanya dimuat dari folder vendor di komputer kasir (python ambil-pustaka.py). Tidak lagi memuat dari internet (CDN) demi keamanan.
+
+v2.12.3 (perbaikan hasil audit, Tahap 3: PIN, reset, QRIS)
+- PIN pemilik dan mitra minimal 6 angka (kasir tetap 4). PIN baru disimpan dengan pengaman 5x lebih kuat. PIN lama tetap berlaku dan otomatis diperkuat saat login; PIN pemilik/mitra yang kurang dari 6 angka ditandai lemah dan pemilik diminta menggantinya.
+- Hapus semua data (Pengaturan): sekarang wajib memasukkan PIN pemilik, membuat salinan pengaman otomatis di data/cadangan/sebelum-reset-*.db, dan ikut membersihkan riwayat Tutup kasir, barang rusak, barang masuk, dan keranjang tertahan yang menunjuk barang yang dihapus.
+- Laporan bulanan: tabel baru "Pembayaran QRIS per kasir" untuk dicocokkan dengan mutasi rekening (QRIS tidak masuk laci sehingga tidak terlihat di Tutup kasir).
+
+v2.12.4 (perbaikan hasil audit: OCR dan tombol HP)
+- Baca gambar (Buku pulsa & token): nomor yang berlabel "ID" (ID pengirim DANA) tidak lagi dipakai sebagai nomor tujuan. Jika hanya itu nomor di gambar, kolom tujuan dikosongkan dengan peringatan; jika ada nomor lain, nomor itu dipakai dan Anda diminta memeriksanya. Nomor tanpa label juga diberi peringatan "periksa dulu".
+- Tombol di Buku pulsa & token di layar HP diperbesar (minimal 40 px) agar tidak salah ketuk.
+
+v2.12.5 (perbaikan hasil audit: shift, referensi QRIS, restore, layar login)
+- Tutup kasir: hitungan dimulai sejak tutup kasir terakhir, bukan sejak pukul 00.00. Penjualan hari sebelumnya yang lupa ditutup kini ikut terhitung.
+- QRIS: kolom baru "4 digit akhir nomor referensi" saat membayar. Tersimpan di transaksi, tampil di Riwayat, dan ikut cadangan. Laporan bulanan menampilkan kolom "Tanpa ref." per kasir supaya transaksi QRIS tanpa bukti mudah dicari.
+- Pulihkan cadangan: nomor id catatan Buku pulsa & token dan kas usaha dipertahankan (cadangan lama tanpa id tetap bisa dipulihkan).
+- Layar login dari HP/tablet: peran (Pemilik/Kasir/Mitra) tidak lagi ditampilkan dan daftar tidak lagi menaruh pemilik di urutan pertama. Di komputer kasir tampilan tetap seperti biasa.
+
+v2.12.6 (perapihan kode, tanpa perubahan tampilan)
+- Fungsi `_api` yang panjangnya sekitar 1000 baris dipecah menjadi 7 bagian per topik (shift & keuangan, pengaturan toko, akun, kasir, Buku pulsa, khusus pemilik, produk & cadangan). Daftar rute dan perilakunya tidak berubah.
+- Paket kini memuat folder tests: jalankan "python tests/jalankan-tes.py" untuk memeriksa 8 rangkaian tes API pada salinan sementara (data toko tidak disentuh).
+
+v2.12.7 (Transfer dan Tarik Tunai)
+- Menu Layanan di Kasir: dua jenis baru, Transfer dan Tarik Tunai, selain E-Wallet, Pulsa, dan Token.
+  * Transfer: pelanggan bayar tunai nominal + biaya admin; untung = biaya admin (dikurangi biaya channel jika ada).
+  * Tarik Tunai: pelanggan mentransfer nominal + biaya admin ke toko, toko menyerahkan uang tunai sebesar nominal. Layar sukses menampilkan "Serahkan uang tunai". Yang tercatat sebagai penjualan hanya biaya admin; uang tunai yang keluar mengurangi hitungan laci di Tutup kasir.
+- Pengaturan > Biaya admin layanan: dua baris baru (Transfer, Tarik tunai), bawaan Rp5.000.
+- Buku pulsa & token: jenis Transfer dan Tarik tunai.
+- Laporan menggolongkan keduanya sebagai Layanan. Cadangan dan pemulihan membawa pengaruh tarik tunai.
+- Tes baru: t_transfer (16 pemeriksaan).
+
+v2.12.8 (Layanan otomatis masuk Buku pulsa & token)
+- Transaksi dari menu Layanan (top up, pulsa, token, transfer, tarik tunai) kini otomatis dicatat juga di Buku pulsa & token (nominal, penyedia, nomor tujuan, dibayar pelanggan, modal, untung). Membatalkan struknya ikut menghapus catatan Buku itu.
+- Pengaturan: kotak baru untuk mematikan pencatatan otomatis ini (matikan bila Anda masih mencatat manual di Buku, supaya tidak ganda).
+- Catatan Buku dari kasir memuat nomor struk; ikut cadangan dan pemulihan.
+
+v2.12.9 (satu fitur layanan: Buku pulsa & token)
+- Menu "Top up & token" lama di Kasir dihapus beserta pilihan di Pengaturan. Semua catatan pulsa, token, e-wallet, transfer, dan tarik tunai kini hanya lewat Buku pulsa & token, terpisah dari laci belanja.
+- Pencatatan otomatis dari v2.12.8 dibatalkan (tidak diperlukan lagi).
+- Buku: untuk Transfer dan Tarik tunai, "Dibayar pelanggan" terisi otomatis nominal + biaya admin bawaan (Pengaturan > Biaya admin), modal = nominal, bisa diubah. Setelah menyimpan Tarik tunai muncul pengingat "Serahkan uang tunai Rp ...".
+- Riwayat transaksi lama dari menu lama tetap tersimpan dan tampil di Riwayat/Laporan.
+
+v2.12.10 (Buku: kolom No. berupa nomor urut)
+- Kolom "No." di Buku pulsa & token kini nomor urut baris 1, 2, 3, dst (urut dari catatan paling lama ke terbaru), tidak lagi memakai nomor internal catatan. Berlaku juga di unduhan CSV dan cetak. Ubah dan Hapus tetap bekerja pada catatan yang benar.
+
+v2.12.11 (perbaikan: scrollbar berkedip saat berpindah ke Kasir)
+- Animasi masuk tampilan menggeser konten beberapa piksel ke bawah, sehingga halaman sesaat meluap dan scrollbar di tepi kanan muncul lalu hilang, membuat animasi terlihat patah saat tombol Kasir ditekan berulang. Kini halaman dikunci agar tidak meluap (bagian dalam seperti daftar barang tetap bisa digulir). Pengujian: overflow halaman saat tombol Kasir ditekan 12 kali berturut-turut turun dari 10 px menjadi 0.
+
+v2.12.12 (Log aktivitas dan cadangan harian otomatis)
+- Log aktivitas (Admin > Log aktivitas, khusus pemilik): semua kejadian tercatat dengan waktu, nama pelaku, dan kalimat jelas, mis. "Budi menghapus barang Kopi". Mencakup login berhasil/gagal, penjualan dan pembatalan, perubahan barang dan harga, stok, kas, Buku, akun dan PIN, pengaturan, cadangan/pemulihan. PIN tidak pernah masuk log. Ada pencarian, filter kategori dan pengguna, dan unduh CSV.
+- Log tahan perubahan: tiap baris tersambung rantai hash SHA-256; tombol "Periksa keutuhan" mendeteksi baris yang diubah atau dihapus. Log tidak hilang saat memulihkan cadangan.
+- Cadangan harian otomatis: satu file per hari (toko-TTTTBBHH.db), diperiksa dengan integrity_check. Disimpan 30 hari terakhir + 12 arsip bulanan. Ada juga toko-terbaru.db yang diperbarui tiap 30 menit saat ada perubahan.
+- Pengaturan > Cadangan harian otomatis: status salinan terakhir, daftar, Unduh, Pulihkan (butuh PIN pemilik; salinan pengaman dibuat dulu), dan tombol "Cadangkan sekarang".
+- File baru aktivitas.py (perbarui.py sudah menyalinnya). Tes baru: t_audit (28 pemeriksaan).
+
+v2.12.13 (perapian tampilan Log aktivitas)
+- Log aktivitas dirombak mengikuti gaya aplikasi: kolom cari dengan ikon, pilihan orang dan rentang waktu bergaya sama dengan halaman lain, jenis kegiatan berupa chip yang bisa digeser, dan daftar dalam kartu penuh lebar dikelompokkan per hari ("Hari ini", "Kemarin", dst) dengan jam di kiri dan titik warna per jenis. Status keutuhan log tampil sebagai label hijau/merah di samping judul. Berlaku di tema terang, gelap, dan HP.
+
+v2.12.14 (perbaikan: ikon menu Log aktivitas)
+- Menu samping "Log aktivitas" kini memiliki ikon perisai seperti menu lainnya (sebelumnya kosong).
+
+v2.12.15 (audit lanjutan: keamanan dan ketahanan fitur baru)
+- Endpoint lama /api/topup dihapus. Menu Layanan sudah tidak ada, tetapi kasir yang paham teknis masih bisa memanggil endpoint itu langsung untuk mencatat "tarik tunai" fiktif yang mengurangi hitungan uang laci (menutupi selisih) dan tidak masuk Log aktivitas. Riwayat transaksi lama tetap terbaca dan dihitung.
+- Cadangan harian: salinan hari ini kini diperbarui tiap 2 jam bila data berubah (sebelumnya hanya keadaan awal hari). Salinan hari sebelumnya tetap utuh.
+- Pembersihan cadangan tidak lagi gagal oleh berkas bertanggal tidak sah.
+- Log aktivitas: percobaan ditolak pada alamat berbeda hanya nomor id (mis. /api/products/12 dan /13) digabung menjadi satu baris; perubahan pengaturan mencatat nilai aktif/nonaktif; "Cadangkan sekarang" tercatat atas nama pemilik.
+- Unduhan CSV (Buku, Riwayat, Laporan, Produk terlaris, Daftar belanja, Log aktivitas): teks yang diawali = + - @ diberi tanda petik di depan agar tidak dijalankan Excel sebagai rumus.
+- Tes: t_audit 37 pemeriksaan; t_transfer menyesuaikan.
+
+v2.12.16 (Laporan)
+- Grafik harian: keterangan saat disentuh/diarahkan kini memuat nama hari, mis. "Selasa, 1 Desember 2026".
+
+v2.12.17 (perbaikan: roda mouse di atas tabel)
+- Roda mouse di atas tabel yang punya scrollbar (Produk, Per hari di Laporan, dll.) kini pasti menggulir tabel itu. Ditambahkan pengaman: bila browser tidak menggulir sendiri, tabel di bawah kursor digulir secara manual (tidak ada gulir ganda bila browser sudah menggulir).
+- Roda tidak lagi mengubah angka harga/stok tanpa sengaja saat kursor di atas kolom angka yang sedang aktif.
+- Pengaturan CSS pencegah scrollbar kedip (v2.12.11) dipersempit menjadi html,body{overflow:hidden} saja.
+
+v2.12.18 (perbaikan: roda mouse di tabel dengan gulir halus)
+- Penyebab sebenarnya v2.12.17: gulir halus halaman (Lenis) di Admin dan Buku mencegat roda mouse dan menggulir halaman, bukan tabelnya. Kini tabel/daftar yang bisa digulir di bawah kursor ditandai data-lenis-prevent, sehingga roda menggulir tabel dengan halus oleh browser dan halaman diam. Di ujung tabel, halaman ikut menggulir.
+
+v2.12.19 (tampilan Admin)
+- Tombol Barang masuk, Pinjaman, Tutup kasir, dan Ringkasan harian dirapikan: ukuran seragam 40px seperti tombol lain, diberi ikon, sejajar di kanan judul. Di HP tersusun 2x2 selebar layar dengan area sentuh 44px.
+
+v2.12.20 (Admin: Barang masuk, Pinjaman, Tutup kasir, Ringkasan harian jadi halaman sendiri)
+- Empat tombol di atas halaman Admin dihapus. Gantinya empat halaman di menu samping (urutan: Produk, Barang masuk, Riwayat transaksi, Laporan, Keuangan, Pinjaman, Tutup kasir, Ringkasan harian, Log aktivitas, Pengaturan). Di HP, halaman yang sama tersedia sebagai tab yang bisa digeser.
+- Tutup kasir: formulir tutup kasir dan riwayat tutup kasir kini satu halaman (sebelumnya jendela kecil dan sub-tab Laporan). Saat kasir menekan Keluar, jendela "Tutup kasir lalu keluar" tetap ada.
+- Ringkasan harian: halaman penuh (tanggal, teks, nomor WhatsApp, Salin, Kirim lewat WhatsApp) menggantikan jendela.
+- Laporan kini hanya berisi Bulanan, Produk terlaris, Stok & belanja, dan Barang rusak. Keuangan, Pinjaman, dan Tutup kasir berdiri sendiri.
+
+v2.12.21 (menu samping Admin dikelompokkan)
+- Menu samping dibagi dua kelompok: Harian (Barang masuk, Pinjaman, Tutup kasir, Ringkasan harian) dan Kelola (Produk, Riwayat transaksi, Laporan, Keuangan, Log aktivitas, Pengaturan). Tab di HP mengikuti urutan yang sama.
+- Pada layar laptop yang pendek (tinggi sampai 960px) jarak menu dirapatkan agar semua item muat tanpa digulir.
+
+v2.12.22 (urutan menu Admin bisa diatur)
+- Pengaturan > Urutan menu: pemilik dapat menaikkan/menurunkan tiap item menu Admin dengan tombol panah di dalam kelompoknya (Harian dan Kelola), serta mengembalikan urutan awal. Urutan tersimpan di server (berlaku di semua perangkat) dan dipakai di menu samping dan tab HP. Perubahan tercatat di Log aktivitas.
+- Item Kasir, Tertahan, Buku pulsa & token, dan Laci uang tetap di tempatnya.
+
+v2.12.23 (grafik tren penjualan)
+- Laporan > Tren penjualan: grafik area seluruh penjualan seperti di aplikasi reksa dana. Ada angka besar (total periode) dan persentase naik/turun dibanding periode sebelumnya, label nilai tertinggi dan terendah, pilihan Omzet atau Untung, dan rentang 1M, 3M, 6M, YTD, 1Y, Semua.
+- Arahkan kursor (atau sentuh di HP) ke grafik untuk melihat hari, tanggal, omzet, dan jumlah transaksi. Rentang panjang dikelompokkan per minggu atau per bulan agar tetap jelas.
+- Server: GET /api/reports/trend (khusus pemilik) meringkas per hari di database, jadi tetap cepat walau riwayat penjualan sangat panjang.
+
+v2.12.24 (tema warna)
+- Pengaturan > Tema warna: 3 tema gelap (Malam Tosca, Arang Biru, Hitam Pekat) dan 3 tema terang (Putih Tosca, Krem Hangat, Mint Segar).
+- Tema kustom: pilih mode dasar (gelap/terang) dan 4 warna (latar, kartu, teks, aksen). Warna abu-abu, garis, dan status dibuat otomatis. Ada pratinjau, pemeriksaan kontras (teks minimal 4,5:1, aksen minimal 3:1), dan tombol Perbaiki otomatis.
+- Ambil palet dari Color Hunt (link), Realtime Colors (link), kode tema, atau daftar kode hex dari Huemint/Coolors dan situs lain (minimal 3 warna). Kode tema bisa disalin ke perangkat lain.
+- Tema tersimpan per perangkat. Pemilik dapat menjadikannya bawaan toko untuk perangkat yang belum memilih. Tombol bulan/matahari di atas tetap berpindah gelap/terang.
+
+v2.12.25 (urutkan tabel Buku pulsa & token)
+- Tabel Catatan dan tabel Pelanggan di Buku pulsa & token bisa diurutkan: klik judul kolom (pertama, kedua, lalu kembali ke urutan awal). Panah menunjukkan arah. Kolom No. tetap nomor catatan asli.
+- Di HP tersedia pilihan "Urutkan" beserta tombol arah. Urutan bertahan saat mencari.
+
+v2.12.26 (audit lanjutan)
+- HP: label kolom di kartu Buku pulsa & token tidak lagi memuat simbol panah.
+- Judul kolom yang bisa diurutkan kini bisa dipakai dengan keyboard (Enter/Spasi).
+- Kolom tempel palet warna dibatasi 4.000 karakter.
+- Tes baru: angka grafik tren harus sama dengan penjualan asli.
+
+v2.12.27
+- Perbaikan tema warna: tombol bulan/matahari di atas kini mengingat tema terakhir yang dipakai untuk tiap mode. Contoh: pilih Hitam Pekat, ganti ke terang, lalu ke gelap lagi, hasilnya tetap Hitam Pekat (sebelumnya kembali ke Malam Tosca). Hal yang sama berlaku untuk mode terang dan tema kustom.

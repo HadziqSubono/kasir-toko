@@ -1,0 +1,317 @@
+[
+ {
+  "id": 1,
+  "name": "Beras premium 5 kg",
+  "cat": "Beras",
+  "unit": "pcs",
+  "cost": 64000,
+  "price": 70000,
+  "stock": 10
+ },
+ {
+  "id": 2,
+  "name": "Beras medium 5 kg",
+  "cat": "Beras",
+  "unit": "pcs",
+  "cost": 58000,
+  "price": 63000,
+  "stock": 10
+ },
+ {
+  "id": 3,
+  "name": "Minyak goreng 1 L",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 17000,
+  "price": 19000,
+  "stock": 24
+ },
+ {
+  "id": 4,
+  "name": "Gula pasir 1 kg",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 16000,
+  "price": 18000,
+  "stock": 20
+ },
+ {
+  "id": 5,
+  "name": "Tepung terigu 1 kg",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 11000,
+  "price": 13000,
+  "stock": 15
+ },
+ {
+  "id": 6,
+  "name": "Mie instan goreng",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 2600,
+  "price": 3200,
+  "stock": 60
+ },
+ {
+  "id": 7,
+  "name": "Mie instan kuah",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 2500,
+  "price": 3000,
+  "stock": 60
+ },
+ {
+  "id": 8,
+  "name": "Telur ayam",
+  "cat": "Makanan & Minuman",
+  "unit": "kg",
+  "cost": 27000,
+  "price": 30000,
+  "stock": 10
+ },
+ {
+  "id": 9,
+  "name": "Air mineral 600 ml",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 2500,
+  "price": 4000,
+  "stock": 48
+ },
+ {
+  "id": 10,
+  "name": "Teh celup isi 25",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 5500,
+  "price": 7000,
+  "stock": 15
+ },
+ {
+  "id": 11,
+  "name": "Kopi sachet",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 1200,
+  "price": 1500,
+  "stock": 80
+ },
+ {
+  "id": 12,
+  "name": "Susu kental manis sachet",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 1500,
+  "price": 2000,
+  "stock": 40
+ },
+ {
+  "id": 13,
+  "name": "Biskuit",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 2000,
+  "price": 2500,
+  "stock": 30
+ },
+ {
+  "id": 14,
+  "name": "Wafer cokelat",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 1700,
+  "price": 2500,
+  "stock": 30
+ },
+ {
+  "id": 15,
+  "name": "Kerupuk",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 1500,
+  "price": 2000,
+  "stock": 30
+ },
+ {
+  "id": 16,
+  "name": "Kecap manis 275 ml",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 8500,
+  "price": 10500,
+  "stock": 12
+ },
+ {
+  "id": 17,
+  "name": "Saus sambal 275 ml",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 8000,
+  "price": 10000,
+  "stock": 12
+ },
+ {
+  "id": 18,
+  "name": "Garam 250 g",
+  "cat": "Makanan & Minuman",
+  "unit": "pcs",
+  "cost": 2500,
+  "price": 3500,
+  "stock": 20
+ },
+ {
+  "id": 19,
+  "name": "Sabun mandi batang",
+  "cat": "Kebersihan & Perawatan",
+  "unit": "pcs",
+  "cost": 3000,
+  "price": 4000,
+  "stock": 30
+ },
+ {
+  "id": 20,
+  "name": "Shampo sachet",
+  "cat": "Kebersihan & Perawatan",
+  "unit": "pcs",
+  "cost": 450,
+  "price": 1000,
+  "stock": 100
+ },
+ {
+  "id": 21,
+  "name": "Detergen 800 g",
+  "cat": "Kebersihan & Perawatan",
+  "unit": "pcs",
+  "cost": 17000,
+  "price": 20000,
+  "stock": 10
+ },
+ {
+  "id": 22,
+  "name": "Sabun cuci piring 800 ml",
+  "cat": "Kebersihan & Perawatan",
+  "unit": "pcs",
+  "cost": 12000,
+  "price": 15000,
+  "stock": 10
+ },
+ {
+  "id": 23,
+  "name": "Pasta gigi 75 g",
+  "cat": "Kebersihan & Perawatan",
+  "unit": "pcs",
+  "cost": 8000,
+  "price": 10000,
+  "stock": 15
+ },
+ {
+  "id": 24,
+  "name": "Tisu wajah",
+  "cat": "Kebersihan & Perawatan",
+  "unit": "pcs",
+  "cost": 7500,
+  "price": 10000,
+  "stock": 15
+ },
+ {
+  "id": 25,
+  "name": "Buku tulis 38 lembar",
+  "cat": "ATK & Kertas",
+  "unit": "pcs",
+  "cost": 3500,
+  "price": 5000,
+  "stock": 40
+ },
+ {
+  "id": 26,
+  "name": "Pulpen",
+  "cat": "ATK & Kertas",
+  "unit": "pcs",
+  "cost": 1500,
+  "price": 2500,
+  "stock": 60
+ },
+ {
+  "id": 27,
+  "name": "Pensil",
+  "cat": "ATK & Kertas",
+  "unit": "pcs",
+  "cost": 1200,
+  "price": 2000,
+  "stock": 40
+ },
+ {
+  "id": 28,
+  "name": "Penghapus",
+  "cat": "ATK & Kertas",
+  "unit": "pcs",
+  "cost": 1000,
+  "price": 2000,
+  "stock": 30
+ },
+ {
+  "id": 29,
+  "name": "Kertas HVS A4",
+  "cat": "ATK & Kertas",
+  "unit": "rim",
+  "cost": 48000,
+  "price": 55000,
+  "stock": 8
+ },
+ {
+  "id": 30,
+  "name": "Map plastik",
+  "cat": "ATK & Kertas",
+  "unit": "pcs",
+  "cost": 1000,
+  "price": 2000,
+  "stock": 50
+ },
+ {
+  "id": 31,
+  "name": "Lakban",
+  "cat": "ATK & Kertas",
+  "unit": "pcs",
+  "cost": 5000,
+  "price": 8000,
+  "stock": 15
+ },
+ {
+  "id": 32,
+  "name": "Lampu LED 9 watt",
+  "cat": "Perabot & Rumah Tangga",
+  "unit": "pcs",
+  "cost": 12000,
+  "price": 16000,
+  "stock": 12
+ },
+ {
+  "id": 33,
+  "name": "Baterai AA (sepasang)",
+  "cat": "Perabot & Rumah Tangga",
+  "unit": "pcs",
+  "cost": 7000,
+  "price": 10000,
+  "stock": 20
+ },
+ {
+  "id": 34,
+  "name": "Korek api",
+  "cat": "Perabot & Rumah Tangga",
+  "unit": "pcs",
+  "cost": 1500,
+  "price": 2500,
+  "stock": 40
+ },
+ {
+  "id": 35,
+  "name": "Kantong plastik",
+  "cat": "Perabot & Rumah Tangga",
+  "unit": "pak",
+  "cost": 4000,
+  "price": 6000,
+  "stock": 20
+ }
+]

@@ -1,0 +1,73 @@
+KASIR TOKO UNTUK ANDROID (APK) - PANDUAN BUILD
+==============================================
+
+Apa ini
+-------
+Proyek Android Studio yang membungkus Kasir Toko jadi satu aplikasi. Server Python (server.py + SQLite) ikut
+di dalam APK dan berjalan di HP itu sendiri lewat Chaquopy; layarnya adalah WebView yang membuka
+http://localhost:8000. Tidak perlu laptop, tidak perlu internet untuk dipakai sehari-hari.
+
+PENTING: proyek ini BELUM pernah dibangun (build) karena tempat saya bekerja tidak punya Android SDK dan
+jaringan. Logika Python sudah diuji, tetapi kode Java dan konfigurasi Gradle baru diperiksa dengan teliti
+tanpa dikompilasi. Kemungkinan ada 1-2 penyesuaian kecil saat build pertama (versi plugin, dsb.).
+Kirim pesan error-nya, saya perbaiki.
+
+Yang dibutuhkan (sekali saja, di laptop dengan internet)
+--------------------------------------------------------
+1. Android Studio (versi terbaru, gratis): developer.android.com/studio
+2. Internet saat build pertama (mengunduh Gradle, Android SDK, Chaquopy, Pillow).
+3. HP Android 10 atau lebih baru (minSdk 29), kabel USB, "Opsi pengembang > Debugging USB" aktif.
+
+Langkah
+-------
+1. Buka Android Studio > Open > pilih folder kasir-toko-android ini. Tunggu "Gradle sync" selesai.
+   Bila diminta, setujui instalasi Android SDK 35 / pembaruan plugin.
+2. Sambungkan HP lewat USB, izinkan debugging, lalu tekan tombol Run (segitiga hijau).
+   Aplikasi "Kasir Toko" terpasang dan terbuka. Pertama kali: layar "Menyiapkan..." beberapa detik.
+3. Membuat berkas APK untuk dipasang di HP lain:
+   Build > Build Bundle(s) / APK(s) > Build APK(s). Hasil: app/build/outputs/apk/debug/app-debug.apk
+   Kirim berkas itu ke HP (WhatsApp/kabel), buka, izinkan "pasang dari sumber ini".
+4. Untuk dijual/dibagikan luas: Build > Generate Signed App Bundle / APK (buat keystore sendiri, SIMPAN
+   baik-baik; tanpa itu Anda tidak bisa merilis pembaruan).
+
+Memperbarui isi aplikasi
+------------------------
+Setiap kali Kasir Toko versi laptop diperbarui, jalankan di folder ini:
+    bash sync-dari-aplikasi.sh ../app
+lalu Run / Build ulang. Naikkan versionCode di app/build.gradle.kts setiap rilis.
+
+Cara kerja & batasan
+--------------------
+- Data ada di penyimpanan privat aplikasi. Kalau aplikasi di-uninstall, DATA IKUT HILANG. Biasakan unduh
+  cadangan dari menu aplikasi; berkas tersimpan di folder Download HP.
+- Server hanya menerima koneksi dari HP itu sendiri (127.0.0.1). Bila ingin HP kasir lain ikut membuka,
+  ubah HOST di MainActivity.java menjadi "0.0.0.0" (satu Wi-Fi; Android bisa mematikan aplikasi di latar
+  belakang, jadi tidak stabil untuk dipakai sebagai server).
+- Android dapat menghentikan aplikasi yang lama di latar belakang. Server ikut berhenti, dan jalan lagi
+  saat aplikasi dibuka. Penghemat baterai sebaiknya dimatikan untuk aplikasi ini. (Pengembangan lanjutan:
+  foreground service.)
+- Kamera (scan barcode) memakai izin kamera yang diminta saat pertama dipakai.
+- Pilih foto/berkas (foto produk, Excel) dan unduh berkas (cadangan, Excel) sudah ditangani.
+- Belum ada / perlu pengembangan lanjutan:
+  * Cadangan otomatis ke flashdisk (tidak ada di HP) -> ganti ke ekspor ke Download / Google Drive.
+  * Cetak struk: lewat menu cetak Android/Chrome belum diuji; printer Bluetooth butuh integrasi tersendiri.
+  * Baca foto nota/top up otomatis (OCR RapidOCR) tidak ikut; isi manual dan impor Excel tetap jalan.
+  * Ikon aplikasi: struk putih di latar hijau (app/src/main/res/drawable/ic_launcher_foreground.xml); warna latar di values/ic_launcher_background.xml.
+  * Lisensi terikat ke ID pemasangan. Pemasangan di HP membuat ID baru (masa uji sendiri), jadi pelanggan yang
+    sudah punya kunci untuk laptop perlu kunci baru untuk HP. Data laptop juga tidak otomatis pindah.
+
+Berkas penting
+--------------
+app/src/main/python/        server.py dan pendukungnya + android_main.py (penjalan server di HP)
+app/src/main/assets/        index.html dan seed.json (tampilan aplikasi)
+app/src/main/java/.../MainActivity.java   WebView, kamera, pilih berkas, simpan unduhan
+app/build.gradle.kts        versi Python (3.12), Pillow, minSdk 29
+
+Memindahkan data laptop ke HP (v2.5.0)
+--------------------------------------
+1. Di laptop: Admin > Pengaturan > Cadangan data > "Unduh database lengkap" -> berkas kasir-toko.db.
+2. Kirim berkas itu ke HP (kabel USB, WhatsApp "dokumen", atau Google Drive).
+3. Di aplikasi HP: Pengaturan > "Pulihkan database lengkap" > pilih kasir-toko.db > Ganti semua data.
+4. Masuk dengan akun dan PIN dari laptop. Foto, transaksi, keuangan, dan lisensi ikut pindah.
+Setelah itu pakai SATU perangkat saja; data laptop dan HP tidak saling sinkron.
+Catatan: di HP, nama berkas unduhan dari tombol unduh bisa berupa nama acak karena batasan WebView.

@@ -1,0 +1,28 @@
+# Data toko (jangan pernah diunggah)
+app/data/
+data/
+*.db
+*.db-wal
+*.db-shm
+alamat-akses.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# Android / Gradle
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# Sistem & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.zip
